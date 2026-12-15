@@ -13,8 +13,10 @@
 - Web Service: Root Directory `backend/`, Build `pip install -r requirements.txt`,
   Start `gunicorn app:app --bind 0.0.0.0:$PORT`, 환경변수 `DATABASE_URL`(Supabase Session pooler URL).
 - Static Site: Root Directory `frontend/`, Build `echo "no build step"`, Publish Directory `.`.
-- 두 서비스 모두 Auto-Deploy **On Commit** — `main`에 푸시하면 자동 배포된다.
-  (백엔드는 `backend/`·`frontend/` 바깥만 바뀌면 다시 배포하지 않는다.)
+- 백엔드는 `main` 푸시로 자동 배포된다(변경이 `backend/`·`frontend/` 바깥뿐이면 다시 배포하지 않는다).
+- **정적 사이트는 커밋으로는 배포되지 않는다.** 2026-12-15 확인 결과 지금까지의 배포가
+  전부 `Trigger: Manual`이었고, `main` 푸시 후에도 새 배포가 생기지 않았다.
+  프런트를 바꿨으면 Render 대시보드 → `bmrschool-badminton-web` → **Manual Deploy → Deploy latest commit**을 눌러야 라이브에 반영된다.
 - Python은 `.python-version`(3.12.7)으로 고정했다. Render 기본값(3.14)에서는
   `psycopg2-binary` 휠이 없어 빌드가 깨진다.
 - Health Check Path는 **비워 둔다**. Render 헬스체크가 무료 인스턴스를 계속 깨워
