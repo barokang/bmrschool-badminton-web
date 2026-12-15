@@ -605,7 +605,7 @@
     .hstat span{font-size:11px}
 
     /* ---- 본문 틀 ---- */
-    html[data-wide] .wrap{max-width:min(1360px,92vw);padding:22px 26px calc(118px + var(--safe))}
+    html[data-wide] .wrap{max-width:min(1360px,92vw);padding:22px 26px calc(106px + var(--safe))}
     .card{padding:18px;border-radius:22px;margin-bottom:16px}
     .card-title{font-size:19px}
     .card-title small{font-size:12.5px}
@@ -697,8 +697,10 @@
     }
     html[data-wide] #screen-stats > .card:first-child{grid-column:1 / -1;margin-bottom:0}
     html[data-wide] #screen-stats > .summary{grid-column:1 / -1;margin-bottom:0}
-    html[data-wide] #screen-stats > .subtabs{grid-column:1 / -1;margin-bottom:0}
-    html[data-wide] #screen-stats > .card:last-child{margin-bottom:0}
+    html[data-wide] #screen-stats > .subtabs{grid-column:1;grid-row:3;margin-bottom:0}
+    html[data-wide] #screen-stats > #rankView,
+    html[data-wide] #screen-stats > #chemView{grid-column:1;grid-row:4}
+    html[data-wide] #screen-stats > .card:last-child{grid-column:2;grid-row:3 / span 2;margin-bottom:0}
 
     .periodrow{gap:10px}
     .months{font-size:13.5px;padding:9px 30px 9px 13px}
@@ -801,7 +803,7 @@
     .hstat b{font-size:26px}
     .hstat span{font-size:12px}
 
-    html[data-wide] .wrap{max-width:min(1520px,92vw);padding:26px 32px calc(132px + var(--safe))}
+    html[data-wide] .wrap{max-width:min(1520px,92vw);padding:26px 32px calc(104px + var(--safe))}
     .card{padding:22px;border-radius:26px;margin-bottom:20px}
     .card-title{font-size:21px}
     .card-title small{font-size:13.5px}
