@@ -1,0 +1,2562 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FEF7D6">
+<title>별무리 배드민턴</title>
+<meta name="description" content="매주 월요일 16:30~18:00 · 선생님 모임">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="별무리 배드민턴">
+<meta property="og:title" content="별무리 배드민턴">
+<meta property="og:description" content="매주 월요일 16:30~18:00 · 선생님 모임">
+<meta property="og:url" content="https://bmrschool-badminton-web.onrender.com/">
+<meta property="og:image" content="https://bmrschool-badminton-web.onrender.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="별무리 배드민턴">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="별무리 배드민턴">
+<meta name="twitter:description" content="매주 월요일 16:30~18:00 · 선생님 모임">
+<meta name="twitter:image" content="https://bmrschool-badminton-web.onrender.com/og.png">
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#FFFDF4;
+    --bg-deep:#FEF7D6;
+    --lemon:#FDE68A;
+    --lemon-2:#FEF3C7;
+    --lemon-3:#FFFBEA;
+    --honey:#F59E0B;
+    --honey-deep:#D97706;
+    --ink:#3D311E;
+    --ink-2:#5C4A2E;
+    --muted:#8C7A5B;
+    --card:#FFFFFF;
+    --line:#F3E5AB;
+    --line-2:#FBF0CE;
+    --win:#5B8C2A;
+    --lose:#C1683F;
+    --shadow:0 10px 24px rgba(198,155,48,.12);
+    --safe:env(safe-area-inset-bottom,0px);
+    --safe-t:env(safe-area-inset-top,0px);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#1C1810;
+      --bg-deep:#241E13;
+      --lemon:#4A3D1C;
+      --lemon-2:#3A3018;
+      --lemon-3:#2A2317;
+      --honey:#FBBF24;
+      --honey-deep:#F59E0B;
+      --ink:#FBF3DC;
+      --ink-2:#E7DBBE;
+      --muted:#B7A98A;
+      --card:#2A2318;
+      --line:#4A3E23;
+      --line-2:#3A3020;
+      --win:#A3C46B;
+      --lose:#E29A72;
+      --shadow:0 10px 24px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  [hidden]{display:none !important}
+  html,body{margin:0;padding:0}
+  html{background:var(--bg)}
+  body{
+    min-height:100vh;
+    color:var(--ink);
+    font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    font-size:14px;
+    line-height:1.45;
+    overflow-x:hidden;
+    background:
+      radial-gradient(rgba(217,119,6,.10) 1px, transparent 1.2px) 0 0/14px 14px,
+      linear-gradient(180deg,var(--bg-deep),var(--bg) 300px);
+    background-attachment:scroll;
+    -webkit-font-smoothing:antialiased;
+  }
+  button,input,select{font-family:inherit;color:inherit}
+  button{cursor:pointer}
+  h1,h2,h3{margin:0;font-weight:400}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    overflow:hidden;
+    padding:calc(14px + var(--safe-t)) 16px 22px;
+    background:linear-gradient(155deg,var(--bg-deep) 0%,var(--bg) 72%);
+    border-bottom:1.5px dashed var(--line);
+  }
+  .hero-inner{display:flex;align-items:center;gap:11px;position:relative;z-index:2;max-width:960px;margin:0 auto}
+  .badge{
+    width:46px;height:46px;flex:0 0 auto;border-radius:14px;
+    background:#FFFFFF;border:1.5px solid var(--line);
+    display:grid;place-items:center;overflow:hidden;
+    box-shadow:0 4px 12px rgba(198,155,48,.16);
+  }
+  .badge img{width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;display:block}
+  .hbrand{flex:1;min-width:0}
+  .hbrand h1{
+    font-family:Jua,"Do Hyeon",Pretendard,sans-serif;
+    font-size:21px;letter-spacing:-.3px;line-height:1.15;
+    color:var(--ink);
+  }
+  .hbrand p{margin:2px 0 0;font-size:11px;color:var(--muted);letter-spacing:-.1px}
+  .hstat{
+    flex:0 0 auto;text-align:center;padding:5px 10px;border-radius:12px;
+    background:rgba(255,255,255,.7);border:1.5px solid var(--line);
+  }
+  .hstat b{display:block;font-family:"Barlow Condensed",Pretendard,sans-serif;font-size:19px;line-height:1;color:var(--honey-deep)}
+  .hstat span{font-size:9.5px;color:var(--muted);letter-spacing:-.2px}
+  .hero svg{position:absolute;inset:auto 0 -1px 0;width:100%;height:20px;opacity:.6;pointer-events:none;z-index:1}
+
+  /* ---------- layout ---------- */
+  .wrap{max-width:640px;margin:0 auto;padding:14px 14px calc(96px + var(--safe))}
+  .screen[hidden]{display:none}
+  .card{
+    background:var(--card);
+    border:1.5px solid var(--line);
+    border-radius:20px;
+    padding:14px;
+    box-shadow:var(--shadow);
+    margin-bottom:12px;
+    position:relative;
+    min-width:0;
+  }
+  .card-title{
+    font-family:Jua,Pretendard,sans-serif;
+    font-size:16px;letter-spacing:-.2px;display:flex;align-items:baseline;gap:7px;
+  }
+  .card-title small{font-family:Pretendard,sans-serif;font-size:11px;font-weight:600;color:var(--muted)}
+
+  /* ---------- date bar ---------- */
+  .datebar{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 14px 11px;margin-bottom:12px;text-align:center}
+  .datebtn{position:relative;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;padding:0;border:0;background:transparent}
+  .datebtn .dnum{font-family:Jua,Pretendard,sans-serif;font-size:26px;line-height:1.15;color:var(--ink);letter-spacing:.3px}
+  .datebtn .dow{font-size:13px;font-weight:800;color:var(--honey-deep);letter-spacing:.3px;margin-top:2px}
+  .date-native{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;border:0;background:transparent}
+  .today-tag{position:absolute;top:10px;right:12px;font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:999px;background:var(--lemon-2);color:var(--honey-deep)}
+  .today-btn{position:absolute;top:8px;right:10px;border:1.5px solid var(--honey);background:var(--honey);color:#FFFDF4;border-radius:999px;padding:4px 9px;font-size:11px;font-weight:800;cursor:pointer}
+
+  /* ---------- entry ---------- */
+  .entry-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:11px}
+  .seg{display:inline-flex;background:var(--lemon-2);border-radius:999px;padding:3px;gap:2px;flex:0 0 auto}
+  .seg button{
+    border:0;background:transparent;border-radius:999px;padding:6px 12px;
+    font-size:12px;font-weight:800;color:var(--muted);letter-spacing:-.2px;
+  }
+  .seg button.on{background:var(--card);color:var(--honey-deep);box-shadow:0 2px 6px rgba(160,120,20,.14)}
+  @media (prefers-color-scheme: dark){ .seg button.on{background:#3A3018;color:var(--honey)} }
+
+  .court{
+    display:grid;grid-template-columns:1fr 30px 1fr;gap:4px;
+    background:linear-gradient(180deg,var(--lemon-3),var(--card));
+    border:1.5px dashed var(--line);border-radius:18px;padding:11px 9px 12px;
+  }
+  .team{display:flex;flex-direction:column;gap:5px;min-width:0}
+  .teamhead{display:flex;align-items:center;justify-content:flex-start;margin-bottom:1px}
+  .team.b .teamhead{justify-content:flex-end}
+  .tag{
+    font-size:9.5px;font-weight:800;letter-spacing:.4px;
+    color:var(--honey-deep);background:var(--lemon-2);
+    border-radius:6px;padding:2px 6px;
+  }
+  .team.b .tag{background:#FDE8C8;color:#B45309}
+  @media (prefers-color-scheme: dark){ .team.b .tag{background:#4A3320;color:#FBBF24} }
+  .slot{
+    min-height:40px;width:100%;
+    border:1.5px dashed #EBD79A;background:var(--card);
+    border-radius:11px;color:var(--muted);
+    font-size:12.5px;font-weight:700;padding:6px 7px;
+    display:flex;align-items:center;justify-content:center;min-width:0;
+  }
+  .slot.filled{
+    border-style:solid;border-color:#F5D87E;
+    background:linear-gradient(180deg,#FFFDF1,#FEF7D6);color:var(--ink);
+    font-weight:800;
+  }
+  @media (prefers-color-scheme: dark){ .slot.filled{background:#3A3018;border-color:#6B5726;color:var(--ink)} }
+  .slot.focus{border-color:var(--honey);box-shadow:0 0 0 3px rgba(245,158,11,.18)}
+  .slot .splus{font-size:15px;color:#D8BF7E;font-weight:400}
+  .sname{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .vs{position:relative;display:grid;place-items:center;font-family:Jua,Pretendard,sans-serif;font-size:11px;color:var(--honey)}
+  .vs::before{content:"";position:absolute;top:6px;bottom:6px;left:50%;border-left:2px dashed var(--line);transform:translateX(-1px)}
+  .vs span{position:relative;background:var(--lemon-3);padding:3px 1px;border-radius:6px;z-index:1}
+  @media (prefers-color-scheme: dark){ .vs span{background:#2A2317} }
+  .scorebox{
+    display:grid;grid-template-columns:24px 1fr 24px;align-items:center;gap:3px;
+    background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:2px 3px;margin-top:2px;
+  }
+  .sc-btn{
+    width:24px;height:24px;border-radius:8px;border:0;
+    background:var(--lemon-2);color:var(--honey-deep);
+    font-size:14px;font-weight:800;line-height:1;display:grid;place-items:center;
+  }
+  .sc-btn:active{background:var(--lemon)}
+  .sc-val{
+    width:100%;min-width:0;border:0;background:transparent;text-align:center;
+    font-family:"Barlow Condensed",Pretendard,sans-serif;
+    font-size:26px;font-weight:700;padding:0;line-height:1.1;
+    color:var(--ink);
+  }
+  .sc-val:focus{outline:none}
+  .sc-val::placeholder{color:#DCCEAA}
+
+  .pickwrap{margin-top:11px}
+  .picklabel{font-size:10.5px;font-weight:700;color:var(--muted);margin-bottom:6px;display:flex;justify-content:space-between;gap:8px}
+  .picklabel .hint{color:#C6AE78;font-weight:600}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{
+    border:1.5px solid var(--line);background:var(--card);
+    border-radius:999px;padding:7px 11px;font-size:12.5px;font-weight:700;
+    display:inline-flex;align-items:center;gap:5px;line-height:1.15;
+  }
+  .chip.assigned{background:var(--lemon);border-color:#F0D98A;color:#6B4E0E}
+  @media (prefers-color-scheme: dark){ .chip.assigned{background:#4A3D1C;border-color:#6B5726;color:#FDE68A} }
+  .chip .ab{
+    font-size:9px;font-weight:800;background:var(--card);border-radius:999px;
+    width:14px;height:14px;display:grid;place-items:center;color:var(--honey-deep);
+  }
+  .chip.sel{border-color:var(--honey);background:var(--lemon-2);color:var(--honey-deep)}
+  .chip.add{border-style:dashed;color:var(--honey-deep);background:transparent}
+
+  .entry-actions{margin-top:12px}
+  .btn{
+    width:100%;border:0;border-radius:14px;padding:13px 14px;
+    font-size:14.5px;font-weight:800;letter-spacing:-.2px;
+    display:flex;align-items:center;justify-content:center;gap:6px;
+  }
+  .btn.primary{background:linear-gradient(180deg,#FBBF24,#F59E0B);color:#3D2A05;box-shadow:0 6px 16px rgba(245,158,11,.30)}
+  .btn.primary:active{transform:translateY(1px)}
+  .btn.primary:disabled{background:var(--lemon-2);color:#BBA97F;box-shadow:none;transform:none}
+  @media (prefers-color-scheme: dark){ .btn.primary{color:#241A05} }
+  .btn.ghost{background:var(--lemon-2);color:var(--honey-deep)}
+  .btn.small{width:auto;padding:9px 13px;font-size:12.5px;border-radius:11px}
+  .editbanner{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    background:var(--lemon-2);border:1.5px solid var(--line);
+    border-radius:11px;padding:7px 10px;margin-bottom:10px;
+    font-size:11.5px;font-weight:700;color:var(--honey-deep);
+  }
+  .editbanner button{border:0;background:transparent;font-size:11.5px;font-weight:800;color:var(--ink-2);text-decoration:underline}
+
+  /* ---------- plan button & card ---------- */
+  .planbtn{
+    width:100%;display:flex;align-items:center;gap:11px;text-align:left;
+    background:linear-gradient(135deg,var(--lemon-2),var(--lemon-3));
+    border:1.5px dashed #EFD48A;border-radius:18px;padding:12px 13px;margin-bottom:12px;
+  }
+  .planbtn .pb-ico{
+    width:36px;height:36px;flex:0 0 auto;border-radius:11px;background:var(--card);
+    display:grid;place-items:center;font-size:17px;border:1.5px solid var(--line);
+  }
+  .planbtn .pb-t{flex:1;min-width:0}
+  .planbtn b{display:block;font-size:13.5px;letter-spacing:-.2px}
+  .planbtn small{display:block;font-size:10.5px;color:var(--muted);margin-top:1px;font-weight:600}
+  .planbtn .pb-arrow{color:var(--honey-deep);font-size:18px;font-weight:800}
+  .plan-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+  .plan-head .card-title{font-size:15px}
+  .plan-actions{display:flex;gap:6px;flex:0 0 auto}
+  .mini{
+    border:1.5px solid var(--line);background:var(--card);border-radius:9px;
+    padding:5px 8px;font-size:10.5px;font-weight:800;color:var(--ink-2);
+  }
+  .mini.danger{color:var(--lose);border-color:#F2D3C4}
+  .roundlist{display:flex;flex-direction:column;gap:7px}
+  .rnd{
+    border:1.5px solid var(--line-2);border-radius:13px;padding:8px 9px;background:var(--card);
+  }
+  .rnd.saved{background:linear-gradient(180deg,var(--lemon-3),var(--card));border-color:#F0DCA6}
+  .rnd-top{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px}
+  .rnd-no{font-size:10px;font-weight:800;color:var(--honey-deep);letter-spacing:.3px}
+  .rnd-state{font-size:10px;font-weight:700;color:var(--muted)}
+  .rnd-state.ok{color:var(--win)}
+  .rnd-body{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center}
+  .rnd-team{font-size:12px;font-weight:700;line-height:1.3;min-width:0;overflow-wrap:anywhere}
+  .rnd-team.b{text-align:right}
+  .rnd-score{display:flex;align-items:center;gap:3px}
+  .rnd-score input{
+    width:30px;border:1.5px solid var(--line);border-radius:8px;background:var(--lemon-3);
+    text-align:center;font-family:"Barlow Condensed",Pretendard,sans-serif;
+    font-size:16px;font-weight:700;padding:3px 0;
+  }
+  .rnd-score span{color:var(--muted);font-size:11px;font-weight:700}
+  .rnd-foot{display:flex;justify-content:flex-end;margin-top:6px}
+  .rnd-foot .mini{background:var(--lemon-2);border-color:var(--line);color:var(--honey-deep)}
+
+  /* ---------- match list ---------- */
+  .mlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+  .match{border:1.5px solid var(--line-2);border-radius:13px;padding:9px 10px;background:var(--card)}
+  .mrow{display:grid;grid-template-columns:1fr auto 1fr;gap:7px;align-items:center}
+  .tname{font-size:12px;line-height:1.32;color:var(--ink-2);min-width:0;overflow-wrap:anywhere}
+  .tname.win{color:var(--ink);font-weight:800}
+  .tname.b{text-align:right}
+  .msc{
+    display:flex;align-items:baseline;gap:2px;
+    font-family:"Barlow Condensed",Pretendard,sans-serif;
+    font-size:20px;font-weight:700;color:var(--ink);line-height:1;
+  }
+  .msc .lo{color:var(--muted);font-weight:600}
+  .msc i{font-style:normal;font-size:12px;color:#D8C9A3;padding:0 1px}
+  .mmeta{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:6px}
+  .mmeta .mtag{font-size:9.5px;font-weight:700;color:var(--muted)}
+  .mmeta .mbtns{display:flex;gap:4px}
+  .mmeta button{
+    border:0;background:transparent;padding:2px 5px;font-size:10.5px;font-weight:700;color:var(--muted);
+  }
+  .mmeta button.del{color:var(--lose)}
+
+  /* ---------- empty ---------- */
+  .empty{text-align:center;padding:4px 4px 10px}
+  .empty img{width:138px;height:138px;object-fit:contain;display:block;margin:0 auto 2px;mix-blend-mode:multiply}
+  @media (prefers-color-scheme: dark){
+    .empty img{mix-blend-mode:normal;background:#FFFDF4;border-radius:18px}
+  }
+  .empty .bubble{
+    display:inline-block;background:var(--lemon-2);border:1.5px solid var(--line);
+    border-radius:14px;padding:8px 12px;font-size:12px;font-weight:700;color:var(--ink-2);line-height:1.4;
+  }
+  .empty .sub{font-size:10.5px;color:var(--muted);margin-top:7px;line-height:1.5}
+
+  /* ---------- stats ---------- */
+  .periodrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .months{
+    appearance:none;-webkit-appearance:none;
+    border:1.5px solid var(--line);background:var(--card);border-radius:999px;
+    padding:7px 26px 7px 11px;font-size:11.5px;font-weight:700;color:var(--ink-2);
+    background-image:linear-gradient(45deg,transparent 50%,var(--honey-deep) 50%),linear-gradient(135deg,var(--honey-deep) 50%,transparent 50%);
+    background-position:calc(100% - 14px) 52%,calc(100% - 9px) 52%;
+    background-size:5px 5px,5px 5px;background-repeat:no-repeat;
+  }
+  .summary{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:12px}
+  .stat{
+    background:var(--card);border:1.5px solid var(--line);border-radius:15px;
+    padding:9px 6px;text-align:center;position:relative;overflow:hidden;box-shadow:var(--shadow);
+  }
+  .stat b{display:block;font-family:"Barlow Condensed",Pretendard,sans-serif;font-size:23px;line-height:1.1;color:var(--honey-deep)}
+  .stat b.txt{font-family:Pretendard,sans-serif;font-size:13px;font-weight:800;color:var(--ink);padding-top:4px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .stat span{font-size:9.5px;color:var(--muted);font-weight:600;display:block;margin-top:1px}
+  .subtabs{display:flex;gap:6px;margin-bottom:11px}
+  .subtabs button{
+    flex:1;border:1.5px solid var(--line);background:var(--card);border-radius:12px;
+    padding:9px 6px;font-size:12px;font-weight:800;color:var(--muted);
+  }
+  .subtabs button.on{background:var(--lemon);border-color:#F0D98A;color:#6B4E0E}
+  @media (prefers-color-scheme: dark){ .subtabs button.on{background:#4A3D1C;border-color:#6B5726;color:#FDE68A} }
+
+  .lb{display:flex;flex-direction:column;gap:6px}
+  .lbrow{
+    display:grid;grid-template-columns:24px 1fr auto;gap:8px;align-items:center;
+    border:1.5px solid var(--line-2);border-radius:13px;padding:8px 9px;background:var(--card);
+    text-align:left;width:100%;
+  }
+  .rk{
+    font-family:"Barlow Condensed",Pretendard,sans-serif;font-size:17px;font-weight:700;
+    color:var(--honey-deep);text-align:center;
+  }
+  .rk.top{background:var(--lemon);border-radius:7px;color:#6B4E0E}
+  .lbm{min-width:0}
+  .lbname{font-size:13.5px;font-weight:800;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lbsub{font-size:10px;color:var(--muted);margin-top:2px;letter-spacing:-.2px}
+  .rate{text-align:right;flex:0 0 auto}
+  .rate b{font-family:"Barlow Condensed",Pretendard,sans-serif;font-size:18px;font-weight:700;color:var(--ink)}
+  .rate span{display:block;font-size:9px;color:var(--muted);font-weight:700}
+
+  .chem-pick{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px;scrollbar-width:none}
+  .chem-pick::-webkit-scrollbar{display:none}
+  .pcard{
+    border:1.5px solid var(--line);border-radius:16px;padding:11px;background:var(--card);margin-bottom:10px;
+  }
+  .pcard-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+  .pcard-name{font-family:Jua,Pretendard,sans-serif;font-size:17px}
+  .pcard-rec{font-size:10.5px;font-weight:700;color:var(--muted);text-align:right}
+  .pcard-rec b{color:var(--honey-deep);font-size:12px}
+  .prow{
+    display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;
+    border-top:1px dashed var(--line);padding:8px 0 5px;
+  }
+  .prow:first-of-type{border-top:0;padding-top:2px}
+  .sec-head + .prow{border-top:0;padding-top:2px}
+  .prow-name{font-size:12.5px;font-weight:800;display:flex;align-items:center;gap:6px}
+  .prow-sub{font-size:10px;color:var(--muted);margin-top:2px;font-weight:600}
+  .prow-rate{font-family:"Barlow Condensed",Pretendard,sans-serif;font-size:16px;font-weight:700;color:var(--honey-deep);text-align:right}
+  .bar{height:5px;border-radius:99px;background:var(--lemon-2);margin-top:5px;overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#FBBF24,#F59E0B)}
+
+  .rrow{
+    display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;
+    border-top:1px dashed var(--line);padding:7px 0;font-size:11.5px;
+  }
+  .rrow:first-of-type{border-top:0}
+  .sec-head + .rrow{border-top:0}
+  .rdate{font-size:10px;font-weight:800;color:var(--muted);white-space:nowrap}
+  .rtxt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink-2);font-weight:600}
+  .rres{
+    font-size:10px;font-weight:800;border-radius:6px;padding:2px 6px;white-space:nowrap;
+    background:var(--lemon-2);color:var(--honey-deep);
+  }
+  .rres.w{background:#EAF2DA;color:var(--win)}
+  .rres.l{background:#FBEADA;color:var(--lose)}
+  @media (prefers-color-scheme: dark){
+    .rres.w{background:#2F3A1B}
+    .rres.l{background:#3A2718}
+  }
+  .sec-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 2px 8px}
+  .sec-head .card-title{font-size:14px}
+
+  /* ---------- boot (server wake-up) ---------- */
+  .boot{
+    position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:24px 20px;
+    background:
+      radial-gradient(rgba(217,119,6,.10) 1px, transparent 1.2px) 0 0/14px 14px,
+      linear-gradient(180deg,var(--bg-deep),var(--bg) 340px);
+    opacity:1;transition:opacity .4s ease;
+  }
+  .boot.done{opacity:0;pointer-events:none}
+  .boot-inner{
+    width:100%;max-width:340px;text-align:center;background:var(--card);
+    border:1.5px solid var(--line);border-radius:24px;padding:24px 20px 20px;
+    box-shadow:var(--shadow);
+  }
+  .boot-badge{
+    width:72px;height:72px;margin:0 auto 10px;border-radius:20px;background:#FFFFFF;
+    border:1.5px solid var(--line);display:grid;place-items:center;overflow:hidden;
+    box-shadow:0 6px 16px rgba(198,155,48,.16);
+  }
+  .boot-badge img{width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;display:block}
+  .boot-inner h2{font-family:Jua,Pretendard,sans-serif;font-size:19px;letter-spacing:-.3px;color:var(--ink)}
+  .boot-msg{margin:8px 0 0;font-size:13px;font-weight:800;color:var(--honey-deep);letter-spacing:-.2px}
+  .boot-bar{height:6px;border-radius:99px;background:var(--lemon-2);margin:12px 0 12px;overflow:hidden}
+  .boot-bar i{display:block;height:100%;width:4%;border-radius:99px;background:linear-gradient(90deg,#FBBF24,#F59E0B);transition:width .5s ease}
+  .boot-note{margin:0;font-size:11.5px;line-height:1.55;color:var(--muted);font-weight:600}
+  .boot-note b{color:var(--ink-2);font-weight:800}
+  .boot-elapsed{margin:8px 0 0;font-size:10.5px;color:var(--muted);font-weight:700;min-height:14px}
+  .boot-retry{
+    margin-top:12px;width:100%;border:1.5px solid var(--honey);background:var(--honey);
+    color:#FFFDF4;border-radius:12px;padding:10px 12px;font-size:13px;font-weight:800;
+  }
+  @media (prefers-color-scheme: dark){
+    .boot-badge{background:#FFFDF4}
+  }
+
+  .hrow{
+    display:grid;grid-template-columns:1fr auto 12px;gap:8px;align-items:center;width:100%;
+    border:1.5px solid var(--line-2);border-radius:12px;background:var(--card);
+    padding:9px 10px;margin-bottom:6px;text-align:left;
+  }
+  .hdate{font-size:12.5px;font-weight:800}
+  .hdate em{font-style:normal;font-size:10px;font-weight:700;color:var(--honey-deep);margin-left:3px}
+  .hmeta{font-size:10px;color:var(--muted);font-weight:600}
+  .hrow .arr{color:var(--honey-deep);font-weight:800;font-size:14px}
+
+  /* ---------- roster ---------- */
+  .addrow{display:flex;gap:6px;margin:11px 0 12px}
+  .addrow input{
+    flex:1;min-width:0;border:1.5px solid var(--line);border-radius:12px;
+    background:var(--lemon-3);padding:11px 12px;font-size:13px;font-weight:600;
+  }
+  .addrow input::placeholder{color:#C9B98F;font-weight:600}
+  .addrow .btn{width:auto;flex:0 0 auto;padding:0 16px;border-radius:12px;font-size:13px}
+  .rlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+  .ritem{
+    display:grid;grid-template-columns:30px 1fr auto;gap:9px;align-items:center;
+    border:1.5px solid var(--line-2);border-radius:13px;background:var(--card);padding:8px 10px;
+  }
+  .avatar{
+    width:30px;height:30px;border-radius:10px;background:var(--lemon-2);
+    display:grid;place-items:center;font-size:12px;font-weight:800;color:var(--honey-deep);
+  }
+  .rname{font-size:13px;font-weight:800;letter-spacing:-.2px}
+  .rsub{font-size:10px;color:var(--muted);font-weight:600;margin-top:1px}
+  .ritems{display:flex;gap:2px}
+  .ritems button{border:0;background:transparent;padding:4px 5px;font-size:12px;color:var(--muted)}
+  .ritems button.del{color:var(--lose)}
+
+  /* ---------- tabbar ---------- */
+  .tabbar{
+    position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:center;
+    padding:6px 12px calc(6px + var(--safe));
+    background:linear-gradient(180deg,rgba(255,253,244,0),rgba(255,253,244,.94) 42%);
+    pointer-events:none;
+  }
+  .tabbar-inner{pointer-events:auto}
+  @media (prefers-color-scheme: dark){
+    .tabbar{background:linear-gradient(180deg,rgba(28,24,16,0),rgba(28,24,16,.94) 42%)}
+  }
+  .tabbar-inner{
+    display:flex;gap:3px;width:100%;max-width:420px;
+    background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:5px;
+    box-shadow:0 8px 22px rgba(160,120,20,.16);
+  }
+  .tab{
+    flex:1;border:0;background:transparent;border-radius:15px;
+    padding:6px 3px 5px;display:flex;flex-direction:column;align-items:center;gap:1px;
+    font-size:10.5px;font-weight:800;color:var(--muted);letter-spacing:-.2px;
+  }
+  .tab .ico{font-size:16px;line-height:1.15}
+  .tab.on{background:var(--lemon);color:#6B4E0E}
+  @media (prefers-color-scheme: dark){ .tab.on{background:#4A3D1C;color:#FDE68A} }
+
+  /* ---------- overlays ---------- */
+  .overlay{
+    position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;
+    background:rgba(61,49,30,.34);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+    animation:fade .18s ease;
+  }
+  .overlay[hidden]{display:none}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  .sheet{
+    width:100%;max-width:560px;max-height:92vh;
+    background:var(--bg);border:1.5px solid var(--line);border-bottom:0;
+    border-radius:24px 24px 0 0;display:flex;flex-direction:column;
+    padding-bottom:var(--safe);
+    animation:up .24s cubic-bezier(.22,.9,.28,1);
+    box-shadow:0 -12px 40px rgba(61,49,30,.18);
+  }
+  @keyframes up{from{transform:translateY(24px);opacity:.6}to{transform:none;opacity:1}}
+  .sheet-grip{width:38px;height:4px;border-radius:99px;background:var(--line);margin:9px auto 2px;flex:0 0 auto}
+  .sheet-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:6px 16px 10px;flex:0 0 auto}
+  .sheet-head h2{font-family:Jua,Pretendard,sans-serif;font-size:18px;letter-spacing:-.3px}
+  .sheet-sub{margin:3px 0 0;font-size:11px;color:var(--muted);font-weight:600}
+  .sheet-body{overflow-y:auto;padding:2px 16px calc(22px + var(--safe));-webkit-overflow-scrolling:touch}
+  @media (min-width:720px){
+    .overlay{align-items:center}
+    .sheet{border-radius:24px;border-bottom:1.5px solid var(--line);max-height:86vh;margin:0 16px}
+  }
+
+  .field{margin-bottom:14px}
+  .field > label{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:11px;font-weight:800;color:var(--ink-2);margin-bottom:7px}
+  .field > label span{font-weight:700;color:var(--muted);font-size:10.5px}
+  .mini-actions{display:flex;gap:6px;margin-top:7px}
+  .mini-actions button{
+    border:1.5px solid var(--line);background:var(--card);border-radius:9px;
+    padding:5px 9px;font-size:10.5px;font-weight:800;color:var(--ink-2);
+  }
+  .hintline{font-size:10.5px;color:var(--muted);font-weight:600;margin-top:6px;line-height:1.45}
+  .hintline b{color:var(--honey-deep)}
+
+  .dlg{
+    width:calc(100% - 40px);max-width:360px;margin:auto;
+    background:var(--card);border:1.5px solid var(--line);border-radius:20px;
+    padding:18px 16px 14px;box-shadow:0 16px 50px rgba(61,49,30,.28);
+    animation:pop .2s ease;
+  }
+  @keyframes pop{from{transform:scale(.95);opacity:.5}to{transform:none;opacity:1}}
+  .dlg h3{font-family:Jua,Pretendard,sans-serif;font-size:16px;margin-bottom:6px}
+  .dlg p{margin:0 0 12px;font-size:12.5px;line-height:1.55;color:var(--ink-2)}
+  .dlg .dlg-input{
+    width:100%;border:1.5px solid var(--line);border-radius:11px;background:var(--lemon-3);
+    padding:10px 11px;font-size:13px;font-weight:700;margin:0 0 12px;
+  }
+  .dlg-actions{display:flex;gap:7px}
+  .dlg-actions .btn{padding:11px;font-size:13px}
+  #dlgOverlay{align-items:center;z-index:70}
+
+  #toast{
+    position:fixed;left:50%;bottom:calc(88px + var(--safe));transform:translate(-50%,10px);
+    background:#3D311E;color:#FFFDF4;font-size:12px;font-weight:700;
+    padding:9px 14px;border-radius:12px;z-index:80;opacity:0;pointer-events:none;
+    transition:opacity .2s, transform .2s;max-width:80vw;text-align:center;
+    box-shadow:0 10px 24px rgba(0,0,0,.2);
+  }
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+  @media (prefers-color-scheme: dark){ #toast{background:#FDE68A;color:#3D311E} }
+
+  /* ---------- dark touch-ups ---------- */
+  @media (prefers-color-scheme: dark){
+    .hstat{background:rgba(255,255,255,.06)}
+    .slot{border-color:#5A4A22}
+    .planbtn{border-color:#5A4A22}
+    .rk.top{color:#FDE68A}
+    .pill.on{color:#241A05}
+    .sc-val::placeholder{color:#6B5A33}
+    .addrow input::placeholder{color:#7A6A45}
+    .mmeta button{color:#B7A98A}
+    .mmeta button.del{color:var(--lose)}
+  }
+
+  /* ---------- wide ---------- */
+  @media (min-width:760px){
+    html[data-wide] .wrap{max-width:960px;padding-left:24px;padding-right:24px;padding-top:18px}
+    html[data-wide] #screen-record .rec-grid{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:14px;align-items:start}
+    html[data-wide] #screen-record .rec-col{margin:0}
+    html[data-wide] .tabbar-inner{max-width:460px}
+    html[data-wide] .summary{grid-template-columns:repeat(3,1fr)}
+    html[data-wide] #screen-stats .stat-grid-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}
+  }
+</style>
+</head>
+<body>
+
+<!-- 최초 접속: 서버 슬립을 깨우는 동안 보이는 대기 화면 -->
+<div class="boot" id="boot" role="status" aria-live="polite">
+  <div class="boot-inner">
+    <div class="boot-badge"><img src="racket_shuttle.png" alt=""></div>
+    <h2>별무리 배드민턴</h2>
+    <p class="boot-msg" id="bootMsg">화면을 준비하는 중입니다…</p>
+    <div class="boot-bar"><i id="bootBar"></i></div>
+    <p class="boot-note">최초 접속 시 서버 슬립을 깨우는 데 약 <b>50초</b> 정도 소요될 수 있습니다.</p>
+    <p class="boot-elapsed" id="bootElapsed"></p>
+    <button class="boot-retry" id="bootRetry" hidden>다시 시도</button>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="badge"><img src="racket_shuttle.png" alt=""></div>
+    <div class="hbrand">
+      <h1>별무리 배드민턴</h1>
+      <p>매주 월요일 16:30–18:00 · 선생님 배드민턴</p>
+    </div>
+    <div class="hstat"><b id="heroCount">0</b><span>누적 경기</span></div>
+  </div>
+  <svg viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 6 H400" stroke="#EBD79A" stroke-width="1.5" fill="none"/>
+    <path d="M0 13 H400" stroke="#F3E5AB" stroke-width="1.5" fill="none"/>
+    <path d="M120 2 V20 M280 2 V20" stroke="#EBD79A" stroke-width="1.5" fill="none"/>
+  </svg>
+</header>
+
+<main class="wrap">
+
+  <!-- ============ 기록 ============ -->
+  <section class="screen" id="screen-record">
+    <div class="rec-grid">
+      <div class="rec-col">
+        <div class="card datebar">
+          <label class="datebtn" aria-label="날짜 변경">
+            <span class="dnum" id="dateNum">12/15</span>
+            <span class="dow" id="dateDow">화요일</span>
+            <input class="date-native" type="date" id="dateInput" aria-label="날짜 선택">
+          </label>
+          <span class="today-tag" id="dateTodayTag">오늘</span>
+          <button class="today-btn" id="dateTodayBtn" data-act="date-today" hidden>오늘로</button>
+        </div>
+
+        <div class="card" id="entryCard">
+          <div class="entry-head">
+            <div class="card-title">경기 기록</div>
+            <div class="seg" id="modeSeg">
+              <button data-act="mode" data-mode="doubles">복식</button>
+              <button data-act="mode" data-mode="singles">단식</button>
+              <button data-act="mode" data-mode="triples">3:3</button>
+            </div>
+          </div>
+          <div id="editBanner"></div>
+          <div class="court" id="court"></div>
+          <div class="pickwrap">
+            <div class="picklabel"><span>선생님을 눌러 팀에 넣기</span><span class="hint" id="pickHint">A팀 → B팀 순서로</span></div>
+            <div class="chips" id="entryRoster"></div>
+          </div>
+          <div class="entry-actions">
+            <button class="btn primary" id="saveMatch" data-act="save-match">경기 저장</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="rec-col">
+        <button class="planbtn" data-act="open-plan">
+          <span class="pb-ico">🏸</span>
+          <span class="pb-t">
+            <b>자동 매치표 짜기</b>
+            <small>참석 선생님만 골라 리그전 대진표를 만들어요</small>
+          </span>
+          <span class="pb-arrow">›</span>
+        </button>
+
+        <div class="card" id="planCard" hidden>
+          <div class="plan-head">
+            <div class="card-title" id="planCardTitle">리그전 대진표</div>
+            <div class="plan-actions">
+              <button class="mini" data-act="open-plan">다시 짜기</button>
+              <button class="mini danger" data-act="clear-plan">지우기</button>
+            </div>
+          </div>
+          <div class="roundlist" id="planCardList"></div>
+        </div>
+
+        <div class="card" id="dayCard">
+          <div class="plan-head">
+            <div class="card-title" id="dayTitle">경기 목록</div>
+            <div class="mini" id="dayCount" style="border-style:dashed">0경기</div>
+          </div>
+          <div id="dayList"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 누적 전적 ============ -->
+  <section class="screen" id="screen-stats" hidden>
+    <div class="card">
+      <div class="periodrow">
+        <div class="seg" id="periodSeg">
+          <button data-act="period" data-type="all">전체</button>
+          <button data-act="period" data-type="month">이번 달</button>
+        </div>
+        <select class="months" id="monthSelect" aria-label="월 선택"></select>
+      </div>
+    </div>
+
+    <div class="summary" id="statSummary"></div>
+
+    <div class="subtabs" id="statSubtabs">
+      <button data-act="stat-view" data-view="rank">순위</button>
+      <button data-act="stat-view" data-view="chem">파트너 궁합</button>
+    </div>
+
+    <div id="rankView"></div>
+    <div id="chemView" hidden></div>
+
+    <div class="card">
+      <div class="sec-head"><div class="card-title">날짜별 기록</div><small id="histCount" class="card-title-sub"></small></div>
+      <div id="histList"></div>
+    </div>
+  </section>
+
+  <!-- ============ 선생님 ============ -->
+  <section class="screen" id="screen-roster" hidden>
+    <div class="card">
+      <div class="sec-head">
+        <div class="card-title">선생님 명단 <small id="rosterCount"></small></div>
+      </div>
+      <div class="addrow">
+        <input id="newName" placeholder="선생님 성함" autocomplete="off" enterkeyhint="done">
+        <button class="btn primary" data-act="add-player">추가</button>
+      </div>
+      <ul class="rlist" id="rosterList"></ul>
+      <p class="hintline">이름을 누르면 누적 전적과 파트너 궁합을 볼 수 있어요. 기록이 있는 선생님은 삭제되지 않습니다.</p>
+    </div>
+  </section>
+
+</main>
+
+<nav class="tabbar">
+  <div class="tabbar-inner">
+    <button class="tab" data-act="tab" data-tab="record"><span class="ico">🏸</span>기록</button>
+    <button class="tab" data-act="tab" data-tab="stats"><span class="ico">📊</span>누적 전적</button>
+    <button class="tab" data-act="tab" data-tab="roster"><span class="ico">👥</span>선생님</button>
+  </div>
+</nav>
+
+<!-- 자동 매치표 drawer -->
+<div class="overlay" id="planOverlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="자동 매치표 짜기">
+    <div class="sheet-grip"></div>
+    <div class="sheet-head">
+      <div>
+        <h2>자동 매치표 짜기</h2>
+        <p class="sheet-sub" id="planSub"></p>
+      </div>
+      <button class="ibtn" data-act="close-plan" aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-body" id="planBody"></div>
+  </div>
+</div>
+
+<!-- 선생님 상세 -->
+<div class="overlay" id="playerOverlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="선생님 전적">
+    <div class="sheet-grip"></div>
+    <div class="sheet-head">
+      <h2 id="playerName">선생님</h2>
+      <button class="ibtn" data-act="close-player" aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-body" id="playerBody"></div>
+  </div>
+</div>
+
+<!-- 확인/입력 대화상자 -->
+<div class="overlay" id="dlgOverlay" hidden>
+  <div class="dlg" role="dialog" aria-modal="true">
+    <h3 id="dlgTitle">확인</h3>
+    <p id="dlgMsg"></p>
+    <input class="dlg-input" id="dlgInput" hidden autocomplete="off">
+    <div class="dlg-actions">
+      <button class="btn ghost" data-act="dlg-cancel" id="dlgCancel">취소</button>
+      <button class="btn primary" data-act="dlg-ok" id="dlgOk">확인</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script src="config.js"></script>
+<script>
+(function(){
+  'use strict';
+
+  /* =====================================================
+     CORE (pure) — storage 없이 동작하는 계산 로직
+     ===================================================== */
+  /* __CORE_START__ */
+  var PER = { singles: 2, doubles: 4, triples: 6 };
+  function teamSize(mode){ return mode === 'triples' ? 3 : (mode === 'doubles' ? 2 : 1); }
+  function modeLabel(mode){ return mode === 'triples' ? '3:3' : (mode === 'doubles' ? '복식' : '단식'); }
+
+  function makeRng(seed){
+    var s = (seed >>> 0) || 1;
+    return function(){
+      s ^= s << 13; s >>>= 0;
+      s ^= s >>> 17;
+      s ^= s << 5; s >>>= 0;
+      return s / 4294967296;
+    };
+  }
+
+  function shuffleInPlace(arr, rnd){
+    for(var i = arr.length - 1; i > 0; i--){
+      var j = Math.floor(rnd() * (i + 1));
+      var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+  }
+
+  function perGameOptions(mode, n){
+    var per = PER[mode];
+    var out = [];
+    if(!(n >= per)) return out;
+    for(var g = 2; g <= 6; g++){
+      var total = g * n;
+      if(total % per !== 0) continue;
+      var m = total / per;
+      if(m >= 2 && m <= 18) out.push(g);
+    }
+    if(!out.length){
+      for(var k = 2; k <= 12; k++){
+        if((k * n) % per === 0){ out.push(k); break; }
+      }
+    }
+    return out;
+  }
+
+  function defaultPerGame(mode, n){
+    var opts = perGameOptions(mode, n);
+    if(!opts.length) return 2;
+    var want = (mode === 'doubles' || mode === 'triples') ? 3 : 2;
+    if(opts.indexOf(want) >= 0) return want;
+    var mid = opts[Math.floor(opts.length / 2)];
+    return mid;
+  }
+
+  function splitTriples(picked, partner, opponent, rnd){
+    var p0 = picked[0];
+    var best = null, bestCost = Infinity;
+    for(var i = 1; i < 6; i++){
+      for(var j = i + 1; j < 6; j++){
+        var t1 = [p0, picked[i], picked[j]];
+        var t2 = [];
+        for(var k = 1; k < 6; k++){
+          if(k !== i && k !== j) t2.push(picked[k]);
+        }
+        var partnerCost = 0;
+        for(var a = 0; a < 3; a++){
+          for(var b = a + 1; b < 3; b++){
+            partnerCost += partner[t1[a]][t1[b]] * 100 + partner[t2[a]][t2[b]] * 100;
+          }
+        }
+        var oppCost = 0;
+        for(var u = 0; u < 3; u++){
+          for(var v = 0; v < 3; v++){
+            oppCost += opponent[t1[u]][t2[v]];
+          }
+        }
+        var cost = partnerCost + oppCost * 5 + rnd() * 0.5;
+        if(cost < bestCost){ bestCost = cost; best = [t1, t2]; }
+      }
+    }
+    return best;
+  }
+
+  function splitDoubles(picked, partner, opponent, rnd){
+    var p0 = picked[0], p1 = picked[1], p2 = picked[2], p3 = picked[3];
+    var parts = [
+      [[p0, p1], [p2, p3]],
+      [[p0, p2], [p1, p3]],
+      [[p0, p3], [p1, p2]]
+    ];
+    var best = parts[0], bestCost = Infinity;
+    for(var i = 0; i < parts.length; i++){
+      var t1 = parts[i][0], t2 = parts[i][1];
+      var partnerCost = partner[t1[0]][t1[1]] * 100 + partner[t2[0]][t2[1]] * 100;
+      var oppCost = opponent[t1[0]][t2[0]] + opponent[t1[0]][t2[1]] +
+                    opponent[t1[1]][t2[0]] + opponent[t1[1]][t2[1]];
+      var cost = partnerCost + oppCost * 5 + rnd() * 0.5;
+      if(cost < bestCost){ bestCost = cost; best = [t1, t2]; }
+    }
+    return [[best[0][0], best[0][1]], [best[1][0], best[1][1]]];
+  }
+
+  function reduceRepeatedPartners(schedule, n){
+    var counts = [];
+    for(var i = 0; i < n; i++){ counts.push(new Array(n).fill(0)); }
+    schedule.forEach(function(match){
+      [match.t1, match.t2].forEach(function(team){
+        counts[team[0]][team[1]] += 1;
+        counts[team[1]][team[0]] += 1;
+      });
+    });
+
+    function cost(c){ return c * (c - 1); }
+
+    for(var pass = 0; pass < 24; pass++){
+      var changed = false;
+      for(var i2 = 0; i2 < schedule.length; i2++){
+        for(var j2 = i2 + 1; j2 < schedule.length; j2++){
+          var mi = schedule[i2], mj = schedule[j2];
+          var playersI = mi.t1.concat(mi.t2);
+          var playersJ = mj.t1.concat(mj.t2);
+          for(var ki = 0; ki < 2; ki++){
+            var teamI = ki === 0 ? mi.t1 : mi.t2;
+            for(var pi = 0; pi < 2; pi++){
+              var p = teamI[pi], r = teamI[1 - pi];
+              for(var kj = 0; kj < 2; kj++){
+                var teamJ = kj === 0 ? mj.t1 : mj.t2;
+                for(var pj = 0; pj < 2; pj++){
+                  var q = teamJ[pj], s = teamJ[1 - pj];
+                  if(p === q || playersJ.indexOf(p) >= 0 || playersI.indexOf(q) >= 0) continue;
+                  if(p === s || q === r) continue;
+                  var pr = counts[p][r], qs = counts[q][s], ps = counts[p][s], qr = counts[q][r];
+                  var oldCost = cost(pr) + cost(qs) + cost(ps) + cost(qr);
+                  var newCost = cost(pr - 1) + cost(qs - 1) + cost(ps + 1) + cost(qr + 1);
+                  if(newCost >= oldCost) continue;
+                  teamI[pi] = q; teamJ[pj] = p;
+                  counts[p][r] -= 1; counts[r][p] -= 1;
+                  counts[q][s] -= 1; counts[s][q] -= 1;
+                  counts[p][s] += 1; counts[s][p] += 1;
+                  counts[q][r] += 1; counts[r][q] += 1;
+                  playersI = mi.t1.concat(mi.t2);
+                  playersJ = mj.t1.concat(mj.t2);
+                  changed = true;
+                }
+              }
+            }
+          }
+        }
+      }
+      if(!changed) break;
+    }
+  }
+
+  function generateSchedule(mode, n, m, seedOffset){
+    var per = PER[mode];
+    if(n < per) throw new Error('참석 인원이 부족합니다');
+    if(m < 1) throw new Error('경기 수가 올바르지 않습니다');
+    var offset = seedOffset || 0;
+
+    var totalSlots = m * per;
+    var base = Math.floor(totalSlots / n);
+    var extra = totalSlots % n;
+    var target = [];
+    for(var i = 0; i < n; i++){ target.push(base + (i < extra ? 1 : 0)); }
+
+    var best = null, bestCost = Infinity;
+    var trials = 140;
+
+    for(var t = 0; t < trials; t++){
+      var rnd = makeRng((t + 1 + offset * 97) * 2654435761);
+      var played = new Array(n).fill(0);
+      var lastPlayed = new Array(n).fill(-10);
+      var partner = [], opponent = [];
+      for(var a = 0; a < n; a++){
+        partner.push(new Array(n).fill(0));
+        opponent.push(new Array(n).fill(0));
+      }
+      var sched = [];
+
+      for(var r = 0; r < m; r++){
+        var cands = [];
+        for(var c = 0; c < n; c++){ cands.push(c); }
+        shuffleInPlace(cands, rnd);
+        cands.sort(function(x, y){
+          var needX = target[x] - played[x], needY = target[y] - played[y];
+          if(needY !== needX) return needY - needX;
+          return (r - lastPlayed[y]) - (r - lastPlayed[x]);
+        });
+        var picked = cands.slice(0, per);
+        var t1, t2;
+        if(mode === 'singles'){
+          t1 = [picked[0]];
+          t2 = [picked[1]];
+        } else if(mode === 'triples'){
+          var split3 = splitTriples(picked, partner, opponent, rnd);
+          t1 = split3[0].slice().sort(function(x, y){ return x - y; });
+          t2 = split3[1].slice().sort(function(x, y){ return x - y; });
+        } else {
+          var split = splitDoubles(picked, partner, opponent, rnd);
+          t1 = split[0].slice().sort(function(x, y){ return x - y; });
+          t2 = split[1].slice().sort(function(x, y){ return x - y; });
+        }
+        picked.forEach(function(p){ played[p] += 1; lastPlayed[p] = r; });
+        if(mode === 'doubles' || mode === 'triples'){
+          [t1, t2].forEach(function(team){
+            for(var ti = 0; ti < team.length; ti++){
+              for(var tj = ti + 1; tj < team.length; tj++){
+                partner[team[ti]][team[tj]] += 1;
+                partner[team[tj]][team[ti]] += 1;
+              }
+            }
+          });
+        }
+        for(var oi = 0; oi < t1.length; oi++){
+          for(var oj = 0; oj < t2.length; oj++){
+            opponent[t1[oi]][t2[oj]] += 1;
+            opponent[t2[oj]][t1[oi]] += 1;
+          }
+        }
+        sched.push({ t1: t1, t2: t2 });
+      }
+
+      var maxPartner = 0, partnerSpread = 0;
+      if(mode === 'doubles' || mode === 'triples'){
+        var pvals = [];
+        for(var pi2 = 0; pi2 < n; pi2++){
+          for(var pj2 = pi2 + 1; pj2 < n; pj2++){ pvals.push(partner[pi2][pj2]); }
+        }
+        maxPartner = Math.max.apply(null, pvals);
+        partnerSpread = maxPartner - Math.min.apply(null, pvals);
+      }
+      var ovals = [];
+      for(var oi2 = 0; oi2 < n; oi2++){
+        for(var oj2 = oi2 + 1; oj2 < n; oj2++){ ovals.push(opponent[oi2][oj2]); }
+      }
+      var oppSpread = Math.max.apply(null, ovals) - Math.min.apply(null, ovals);
+      var gameDiff = Math.max.apply(null, played) - Math.min.apply(null, played);
+      var cost = gameDiff * 10000 + partnerSpread * 200 + maxPartner * 20 + oppSpread * 5;
+
+      if(cost < bestCost){
+        bestCost = cost;
+        best = sched;
+        if(gameDiff === 0 && partnerSpread <= 1 && oppSpread <= 1) break;
+      }
+    }
+
+    if(mode === 'doubles') reduceRepeatedPartners(best, n);
+    return best;
+  }
+
+  function isValidScore(a, b){
+    if(a === null || a === undefined || b === null || b === undefined) return false;
+    var sa = String(a).trim(), sb = String(b).trim();
+    if(!/^\d{1,2}$/.test(sa) || !/^\d{1,2}$/.test(sb)) return false;
+    return Number(sa) !== Number(sb);
+  }
+
+  function computeStats(matches, roster){
+    var byId = {};
+    roster.forEach(function(p){
+      byId[p.id] = { id: p.id, name: p.name, played: 0, wins: 0, losses: 0, pf: 0, pa: 0 };
+    });
+    var pairs = {};
+    var valid = [];
+
+    matches.forEach(function(m){
+      if(!isValidScore(m.sa, m.sb)) return;
+      valid.push(m);
+      var sa = Number(m.sa), sb = Number(m.sb);
+      var aWin = sa > sb;
+
+      function apply(ids, mine, theirs, won){
+        (ids || []).forEach(function(id){
+          var s = byId[id];
+          if(!s){ s = byId[id] = { id: id, name: '(알 수 없음)', played: 0, wins: 0, losses: 0, pf: 0, pa: 0 }; }
+          s.played += 1; s.pf += mine; s.pa += theirs;
+          if(won) s.wins += 1; else s.losses += 1;
+        });
+      }
+      apply(m.a, sa, sb, aWin);
+      apply(m.b, sb, sa, !aWin);
+
+      if((m.mode === 'doubles' || m.mode === 'triples') && (m.a || []).length >= 2 && (m.b || []).length >= 2){
+        var addTeamPairs = function(ids, won){
+          for(var pi = 0; pi < ids.length; pi++){
+            for(var pj = pi + 1; pj < ids.length; pj++){
+              var sorted = [ids[pi], ids[pj]].sort();
+              var key = sorted.join('|');
+              var rec = pairs[key];
+              if(!rec){ rec = pairs[key] = { a: sorted[0], b: sorted[1], games: 0, wins: 0, losses: 0 }; }
+              rec.games += 1;
+              if(won) rec.wins += 1; else rec.losses += 1;
+            }
+          }
+        };
+        addTeamPairs(m.a, aWin);
+        addTeamPairs(m.b, !aWin);
+      }
+    });
+
+    var rows = Object.keys(byId).map(function(k){ return byId[k]; });
+    rows.forEach(function(r){
+      r.rate = r.played ? r.wins / r.played : 0;
+      r.avg = r.played ? r.pf / r.played : 0;
+      r.diff = r.pf - r.pa;
+    });
+    rows.sort(function(x, y){
+      if(y.wins !== x.wins) return y.wins - x.wins;
+      if(y.rate !== x.rate) return y.rate - x.rate;
+      if(y.diff !== x.diff) return y.diff - x.diff;
+      if(y.played !== x.played) return y.played - x.played;
+      return String(x.name).localeCompare(String(y.name), 'ko');
+    });
+
+    var active = rows.filter(function(r){ return r.played > 0; });
+    return { rows: rows, active: active, pairs: pairs, valid: valid };
+  }
+
+  function partnerRowsOf(playerId, stats, roster){
+    var out = [];
+    Object.keys(stats.pairs).forEach(function(key){
+      var rec = stats.pairs[key];
+      if(rec.a !== playerId && rec.b !== playerId) return;
+      var otherId = rec.a === playerId ? rec.b : rec.a;
+      var other = null;
+      for(var i = 0; i < roster.length; i++){ if(roster[i].id === otherId){ other = roster[i]; break; } }
+      if(!other) return;
+      out.push({ id: otherId, name: other.name, games: rec.games, wins: rec.wins, losses: rec.losses });
+    });
+    out.sort(function(x, y){
+      if(y.games !== x.games) return y.games - x.games;
+      return (y.wins / y.games) - (x.wins / x.games);
+    });
+    return out;
+  }
+
+  function matchesOfPlayer(playerId, matches){
+    return matches.filter(function(m){
+      return (m.a || []).indexOf(playerId) >= 0 || (m.b || []).indexOf(playerId) >= 0;
+    }).sort(function(x, y){
+      if(x.date !== y.date) return x.date < y.date ? 1 : -1;
+      return (y.ts || 0) - (x.ts || 0);
+    });
+  }
+
+  function dayOptionsFromMatches(matches){
+    var seen = {};
+    matches.forEach(function(m){ seen[m.date.slice(0, 7)] = true; });
+    return Object.keys(seen).sort().reverse();
+  }
+  /* __CORE_END__ */
+
+  /* =====================================================
+     저장소
+     ===================================================== */
+  var API_BASE = String(window.BMRSCHOOL_API_BASE || '').replace(/\/+$/, '');
+
+  // 서버(/api/bootstrap)에서 받아 온 사본. 렌더는 항상 이 사본을 읽는다.
+  var DB = { players: [], matches: [], plans: {} };
+  var DATA_READY = false;
+  var PENDING_WRITES = 0;
+
+  function apiURL(path){ return API_BASE + path; }
+
+  function apiFetch(path, opts){
+    opts = opts || {};
+    var init = { method: opts.method || 'GET', cache: 'no-store' };
+    if(opts.body !== undefined){
+      init.headers = { 'Content-Type': 'application/json' };
+      init.body = JSON.stringify(opts.body);
+    }
+    return fetch(apiURL(path), init).then(function(res){
+      return res.text().then(function(txt){
+        var data = null;
+        if(txt){ try { data = JSON.parse(txt); } catch(e){ data = null; } }
+        if(!res.ok){
+          var err = new Error((data && data.error) || ('HTTP ' + res.status));
+          err.status = res.status;
+          err.payload = data;
+          throw err;
+        }
+        return data;
+      });
+    });
+  }
+
+  function track(promise){
+    PENDING_WRITES++;
+    var done = function(){ PENDING_WRITES = Math.max(0, PENDING_WRITES - 1); };
+    return promise.then(function(v){ done(); return v; }, function(e){ done(); throw e; });
+  }
+
+  function sortPlayers(list){
+    return list.slice().sort(function(a, b){
+      var ao = (a.order || 0), bo = (b.order || 0);
+      if(ao !== bo) return ao - bo;
+      return String(a.name).localeCompare(String(b.name), 'ko');
+    });
+  }
+  function sortMatches(list){
+    return list.slice().sort(function(a, b){
+      if(a.date !== b.date) return a.date < b.date ? -1 : 1;
+      return (a.ts || 0) - (b.ts || 0);
+    });
+  }
+
+  function applyBootstrap(data){
+    data = data || {};
+    DB.players = sortPlayers((data.players || []).filter(function(p){ return p && p.id && p.name; }));
+    DB.matches = sortMatches((data.matches || []).filter(function(m){ return m && m.id && m.date; }));
+    var plans = data.plans || {};
+    var next = {};
+    Object.keys(plans).forEach(function(k){
+      var p = plans[k];
+      if(p && p.matches) next[p.date || k] = p;
+    });
+    DB.plans = next;
+  }
+
+  function findPlayer(id){
+    for(var i = 0; i < DB.players.length; i++){ if(DB.players[i].id === id) return DB.players[i]; }
+    return null;
+  }
+  function findMatch(id){
+    for(var i = 0; i < DB.matches.length; i++){ if(DB.matches[i].id === id) return DB.matches[i]; }
+    return null;
+  }
+  function upsertPlayer(p){
+    var hit = false;
+    for(var i = 0; i < DB.players.length; i++){
+      if(DB.players[i].id === p.id){ DB.players[i] = p; hit = true; break; }
+    }
+    if(!hit) DB.players.push(p);
+    DB.players = sortPlayers(DB.players);
+  }
+  function upsertMatch(m){
+    var hit = false;
+    for(var i = 0; i < DB.matches.length; i++){
+      if(DB.matches[i].id === m.id){ DB.matches[i] = m; hit = true; break; }
+    }
+    if(!hit) DB.matches.push(m);
+    DB.matches = sortMatches(DB.matches);
+  }
+
+  function loadRoster(){ return DB.players; }
+  function loadMatches(){ return DB.matches; }
+  function loadPlan(date){ return DB.plans[date] || null; }
+
+  function savePlayer(p){
+    var rec = { id: p.id, name: p.name, order: p.order || 0, ts: p.ts || Date.now() };
+    var had = !!findPlayer(rec.id);
+    upsertPlayer(rec);
+    var req = had
+      ? apiFetch('/api/players/' + encodeURIComponent(rec.id), { method: 'PATCH', body: { name: rec.name, order: rec.order } })
+      : apiFetch('/api/players', { method: 'POST', body: rec });
+    return track(req).then(function(res){
+      if(res && res.player) upsertPlayer(res.player);
+    }).catch(function(err){
+      toast('저장하지 못했어요. 연결을 확인해 주세요.');
+      refreshData(true);
+    });
+  }
+
+  function removePlayerRecord(id){
+    DB.players = DB.players.filter(function(p){ return p.id !== id; });
+    return track(apiFetch('/api/players/' + encodeURIComponent(id), { method: 'DELETE' })).then(function(){
+      return null;
+    }).catch(function(err){
+      if(err && err.status === 409){
+        toast('경기 기록이 있어 명단에서 지울 수 없어요.');
+      } else {
+        toast('지우지 못했어요. 연결을 확인해 주세요.');
+      }
+      refreshData(true);
+    });
+  }
+
+  function saveMatchRecord(m){
+    var had = !!findMatch(m.id);
+    upsertMatch(m);
+    var req = had
+      ? apiFetch('/api/matches/' + encodeURIComponent(m.id), { method: 'PUT', body: m })
+      : apiFetch('/api/matches', { method: 'POST', body: m });
+    return track(req).then(function(res){
+      if(res && res.match) upsertMatch(res.match);
+    }).catch(function(err){
+      toast('경기를 저장하지 못했어요. 연결을 확인해 주세요.');
+      refreshData(true);
+    });
+  }
+
+  function removeMatchRecord(id){
+    DB.matches = DB.matches.filter(function(m){ return m.id !== id; });
+    return track(apiFetch('/api/matches/' + encodeURIComponent(id), { method: 'DELETE' })).catch(function(){
+      toast('지우지 못했어요. 연결을 확인해 주세요.');
+      refreshData(true);
+    });
+  }
+
+  // 대진표는 점수 입력때마다 저장 요청이 나가지 않도록 잠시 묶어 보낸다.
+  var planTimers = {};
+  function savePlan(plan){
+    DB.plans[plan.date] = plan;
+    var date = plan.date;
+    if(planTimers[date]) clearTimeout(planTimers[date]);
+    planTimers[date] = setTimeout(function(){
+      delete planTimers[date];
+      var body = {
+        mode: plan.mode,
+        playerIds: plan.playerIds || [],
+        perGame: plan.perGame,
+        src: plan.src,
+        ts: plan.ts,
+        matches: plan.matches || []
+      };
+      track(apiFetch('/api/plans/' + encodeURIComponent(date), { method: 'PUT', body: body })).catch(function(){
+        toast('대진표를 저장하지 못했어요. 연결을 확인해 주세요.');
+        refreshData(true);
+      });
+    }, 350);
+  }
+  function clearPlan(date){
+    if(planTimers[date]){ clearTimeout(planTimers[date]); delete planTimers[date]; }
+    delete DB.plans[date];
+    return track(apiFetch('/api/plans/' + encodeURIComponent(date), { method: 'DELETE' })).catch(function(){
+      toast('대진표를 지우지 못했어요. 연결을 확인해 주세요.');
+      refreshData(true);
+    });
+  }
+
+  /* =====================================================
+     상태
+     ===================================================== */
+  var DOW = ['일','월','화','수','목','금','토'];
+
+  function iso(d){
+    var p = function(n){ return String(n).length < 2 ? '0' + n : String(n); };
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+  }
+  function parseISO(s){
+    var parts = String(s).split('-');
+    return new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+  }
+  function todayISO(){ return iso(new Date()); }
+  function shiftDate(s, days){
+    var d = parseISO(s);
+    d.setDate(d.getDate() + days);
+    return iso(d);
+  }
+  function fmtDate(s){ var d = parseISO(s); return (d.getMonth() + 1) + '월 ' + d.getDate() + '일'; }
+  function fmtDow(s){ return DOW[parseISO(s).getDay()] + '요일'; }
+  function fmtShort(s){ var d = parseISO(s); return (d.getMonth() + 1) + '/' + d.getDate(); }
+  function monthLabel(ym){
+    var parts = ym.split('-');
+    var nowY = new Date().getFullYear();
+    return (Number(parts[0]) === nowY ? '' : parts[0] + '년 ') + Number(parts[1]) + '월';
+  }
+
+  function newId(){
+    return Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  }
+
+  var S = {
+    tab: 'record',
+    date: todayISO(),
+    mode: 'doubles',
+    entry: { a: [null, null, null], b: [null, null, null], sa: '', sb: '', editId: null },
+    focus: null,
+    period: { type: 'all', month: null },
+    statView: 'rank',
+    chem: null,
+    playerSheet: null,
+    planDraft: null
+  };
+
+  function restoreUI(){
+    try {
+      var tab = sessionStorage.getItem('bmb:tab');
+      if(tab === 'record' || tab === 'stats' || tab === 'roster') S.tab = tab;
+    } catch(e){}
+  }
+  function saveUI(){
+    try { sessionStorage.setItem('bmb:tab', S.tab); } catch(e){}
+  }
+
+  /* =====================================================
+     유틸
+     ===================================================== */
+  function $(sel){ return document.querySelector(sel); }
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  var toastTimer = null;
+  function toast(msg){
+    var el = $('#toast');
+    if(!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 2200);
+  }
+  function playerMap(){
+    var map = {};
+    loadRoster().forEach(function(p){ map[p.id] = p; });
+    return map;
+  }
+  function nameOf(id, map){
+    var p = map || playerMap();
+    return p[id] ? p[id].name : '(알 수 없음)';
+  }
+  function namesOf(ids, map){
+    var m = map || playerMap();
+    return (ids || []).map(function(id){ return esc(nameOf(id, m)); }).join(' · ');
+  }
+
+  /* =====================================================
+     대화상자
+     ===================================================== */
+  var dlgState = null;
+  function openDialog(opts){
+    dlgState = opts || {};
+    $('#dlgTitle').textContent = dlgState.title || '확인';
+    $('#dlgMsg').textContent = dlgState.msg || '';
+    var input = $('#dlgInput');
+    if(dlgState.input !== undefined && dlgState.input !== null){
+      input.hidden = false;
+      input.value = dlgState.input;
+      input.placeholder = dlgState.placeholder || '';
+    } else {
+      input.hidden = true;
+      input.value = '';
+    }
+    $('#dlgCancel').hidden = dlgState.info === true;
+    $('#dlgOk').textContent = dlgState.ok || '확인';
+    $('#dlgOverlay').hidden = false;
+    if(!input.hidden){ setTimeout(function(){ input.focus(); }, 150); }
+  }
+  function closeDialog(){ $('#dlgOverlay').hidden = true; dlgState = null; }
+
+  /* =====================================================
+     렌더 — 공통
+     ===================================================== */
+  function renderHero(){
+    var matches = loadMatches();
+    var st = computeStats(matches, loadRoster());
+    $('#heroCount').textContent = st.valid.length;
+  }
+
+  function renderTabBar(){
+    document.querySelectorAll('[data-act="tab"]').forEach(function(btn){
+      btn.classList.toggle('on', btn.getAttribute('data-tab') === S.tab);
+    });
+    $('#screen-record').hidden = S.tab !== 'record';
+    $('#screen-stats').hidden = S.tab !== 'stats';
+    $('#screen-roster').hidden = S.tab !== 'roster';
+  }
+
+  /* =====================================================
+     렌더 — 기록
+     ===================================================== */
+  function renderDateBar(){
+    $('#dateNum').textContent = fmtShort(S.date);
+    $('#dateDow').textContent = fmtDow(S.date);
+    var inp = $('#dateInput');
+    if(inp) inp.value = S.date;
+
+    var isToday = S.date === todayISO();
+    var tag = $('#dateTodayTag');
+    var btn = $('#dateTodayBtn');
+    if(tag) tag.hidden = !isToday;
+    if(btn) btn.hidden = isToday;
+  }
+
+  function renderEntry(){
+    var per = teamSize(S.mode);
+    var e = S.entry;
+
+    $('#modeSeg').querySelectorAll('button').forEach(function(b){
+      b.classList.toggle('on', b.getAttribute('data-mode') === S.mode);
+    });
+
+    $('#editBanner').innerHTML = e.editId
+      ? '<div class="editbanner"><span>경기를 수정하고 있어요</span><button data-act="cancel-edit">취소</button></div>'
+      : '';
+
+    var map = playerMap();
+
+    function teamHTML(key){
+      var ids = key === 'a' ? e.a : e.b;
+      var slots = '';
+      for(var i = 0; i < per; i++){
+        var pid = ids[i];
+        var p = pid ? map[pid] : null;
+        var cls = 'slot' + (p ? ' filled' : '') + (S.focus === key + i ? ' focus' : '');
+        slots += '<button class="' + cls + '" data-act="slot" data-team="' + key + '" data-i="' + i + '">' +
+          (p ? '<span class="sname">' + esc(p.name) + '</span>' : '<span class="splus">+</span>') +
+          '</button>';
+      }
+      var val = key === 'a' ? e.sa : e.sb;
+      return '<div class="team ' + key + '">' +
+        '<div class="teamhead"><span class="tag">' + key.toUpperCase() + '팀</span></div>' +
+        slots +
+        '<div class="scorebox">' +
+          '<button class="sc-btn" data-act="score-minus" data-team="' + key + '" aria-label="1점 빼기">−</button>' +
+          '<input class="sc-val" data-team="' + key + '" inputmode="numeric" maxlength="2" value="' + esc(val) + '" placeholder="0" aria-label="' + key.toUpperCase() + '팀 점수">' +
+          '<button class="sc-btn" data-act="score-plus" data-team="' + key + '" aria-label="1점 더하기">+</button>' +
+        '</div>' +
+      '</div>';
+    }
+
+    $('#court').innerHTML = teamHTML('a') +
+      '<div class="vs"><span>VS</span></div>' +
+      teamHTML('b');
+
+    var roster = loadRoster();
+    if(!roster.length){
+      $('#entryRoster').innerHTML = '<div class="hintline" style="margin:0">등록된 선생님이 없어요.</div>' +
+        '<button class="chip add" data-act="goto-add" style="margin-top:8px">＋ 선생님 추가</button>';
+    } else {
+      $('#entryRoster').innerHTML = roster.map(function(p){
+        var inA = e.a.slice(0, per).indexOf(p.id) >= 0;
+        var inB = e.b.slice(0, per).indexOf(p.id) >= 0;
+        var team = inA ? 'A' : (inB ? 'B' : null);
+        return '<button class="chip ' + (team ? 'assigned' : '') + '" data-act="pick" data-id="' + p.id + '">' +
+          esc(p.name) + (team ? '<span class="ab">' + team + '</span>' : '') + '</button>';
+      }).join('');
+    }
+
+    $('#pickHint').textContent = S.mode === 'triples' ? 'A팀 3명 → B팀 3명' : (S.mode === 'doubles' ? 'A팀 2명 → B팀 2명' : 'A팀 1명 → B팀 1명');
+    syncSaveButton();
+  }
+
+  function assignSlotKey(){
+    var per = teamSize(S.mode);
+    if(S.focus){
+      var team = S.focus.slice(0, 1), idx = Number(S.focus.slice(1));
+      var arr = team === 'a' ? S.entry.a : S.entry.b;
+      if(idx < per && !arr[idx]) return S.focus;
+    }
+    for(var t = 0; t < 2; t++){
+      var key = t === 0 ? 'a' : 'b';
+      var list = key === 'a' ? S.entry.a : S.entry.b;
+      for(var i = 0; i < per; i++){
+        if(!list[i]) return key + i;
+      }
+    }
+    return null;
+  }
+
+  function canSaveEntry(){
+    var per = teamSize(S.mode);
+    var ids = S.entry.a.slice(0, per).concat(S.entry.b.slice(0, per)).filter(Boolean);
+    if(ids.length !== per * 2) return false;
+    var uniq = {};
+    for(var i = 0; i < ids.length; i++){
+      if(uniq[ids[i]]) return false;
+      uniq[ids[i]] = true;
+    }
+    return isValidScore(S.entry.sa, S.entry.sb);
+  }
+
+  function syncSaveButton(){
+    var btn = $('#saveMatch');
+    if(!btn) return;
+    var ok = canSaveEntry();
+    btn.disabled = !ok;
+    btn.textContent = S.entry.editId ? (ok ? '수정 저장' : '경기 수정') : (ok ? '경기 저장' : '팀과 점수를 채워 주세요');
+  }
+
+  function renderPlanCard(){
+    var plan = loadPlan(S.date);
+    var card = $('#planCard');
+    if(!plan || !plan.matches || !plan.matches.length){
+      card.hidden = true;
+      $('#planCardList').innerHTML = '';
+      return;
+    }
+    card.hidden = false;
+    var done = plan.matches.filter(function(m){ return isValidScore(m.sa, m.sb); }).length;
+    $('#planCardTitle').innerHTML = '리그전 대진표 <small>' + modeLabel(plan.mode) + ' · ' + plan.matches.length + '경기 · 입력 ' + done + '</small>';
+    $('#planCardList').innerHTML = planMatchesHTML(plan, 'card');
+  }
+
+  function planMatchesHTML(plan, scope){
+    var map = playerMap();
+    var matches = loadMatches();
+    return plan.matches.map(function(m, i){
+      var src = plan.src + ':' + i;
+      var saved = null;
+      for(var k = 0; k < matches.length; k++){ if(matches[k].src === src){ saved = matches[k]; break; } }
+      var hasScore = isValidScore(m.sa, m.sb);
+      return '<div class="rnd ' + (saved ? 'saved' : '') + '">' +
+        '<div class="rnd-top">' +
+          '<span class="rnd-no">' + (i + 1) + '경기</span>' +
+          '<span class="rnd-state ' + (saved ? 'ok' : '') + '">' + (saved ? '저장됨 ' + saved.sa + ':' + saved.sb : (hasScore ? '저장 전' : '점수 입력')) + '</span>' +
+        '</div>' +
+        '<div class="rnd-body">' +
+          '<div class="rnd-team">' + namesOf(m.a, map) + '</div>' +
+          '<div class="rnd-score">' +
+            '<input inputmode="numeric" maxlength="2" data-plan-score="a" data-scope="' + scope + '" data-i="' + i + '" value="' + esc(m.sa) + '" placeholder="0" aria-label="' + (i + 1) + '경기 A팀 점수">' +
+            '<span>:</span>' +
+            '<input inputmode="numeric" maxlength="2" data-plan-score="b" data-scope="' + scope + '" data-i="' + i + '" value="' + esc(m.sb) + '" placeholder="0" aria-label="' + (i + 1) + '경기 B팀 점수">' +
+          '</div>' +
+          '<div class="rnd-team b">' + namesOf(m.b, map) + '</div>' +
+        '</div>' +
+        '<div class="rnd-foot">' +
+          '<button class="mini" data-act="plan-save" data-i="' + i + '">' + (saved ? '결과 수정' : '결과 저장') + '</button>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  function renderDayMatches(){
+    var all = loadMatches().filter(function(m){ return m.date === S.date; });
+    var map = playerMap();
+    $('#dayTitle').textContent = fmtDate(S.date) + ' 경기';
+    $('#dayCount').textContent = all.length + '경기';
+
+    if(!all.length){
+      var emptyTitle = S.date === todayISO() ? '오늘의 첫 경기를 기록해 보세요!' : '이 날의 첫 경기를 기록해 보세요!';
+      $('#dayList').innerHTML =
+        '<div class="empty">' +
+          '<img src="player.png" alt="">' +
+          '<div class="bubble">' + emptyTitle + '</div>' +
+          '<div class="sub">위에서 팀을 고르고 점수를 넣으면 이 날의 전적에 쌓여요.</div>' +
+        '</div>';
+      return;
+    }
+
+    $('#dayList').innerHTML = '<ul class="mlist">' + all.map(function(m){
+      var sa = Number(m.sa), sb = Number(m.sb);
+      var aWin = sa > sb;
+      return '<li class="match" data-id="' + m.id + '">' +
+        '<div class="mrow" data-act="edit-match" data-id="' + m.id + '">' +
+          '<div class="tname ' + (aWin ? 'win' : '') + '">' + namesOf(m.a, map) + '</div>' +
+          '<div class="msc"><b class="' + (aWin ? '' : 'lo') + '">' + sa + '</b><i>:</i><b class="' + (aWin ? 'lo' : '') + '">' + sb + '</b></div>' +
+          '<div class="tname b ' + (!aWin ? 'win' : '') + '">' + namesOf(m.b, map) + '</div>' +
+        '</div>' +
+        '<div class="mmeta">' +
+          '<span class="mtag">' + modeLabel(m.mode) + (m.src ? ' · 리그전' : '') + '</span>' +
+          '<span class="mbtns">' +
+            '<button data-act="edit-match" data-id="' + m.id + '">수정</button>' +
+            '<button class="del" data-act="del-match" data-id="' + m.id + '">삭제</button>' +
+          '</span>' +
+        '</div>' +
+      '</li>';
+    }).join('') + '</ul>';
+  }
+
+  /* =====================================================
+     렌더 — 통계
+     ===================================================== */
+  function filterMatches(matches){
+    if(S.period.type !== 'month' || !S.period.month) return matches;
+    return matches.filter(function(m){ return m.date.slice(0, 7) === S.period.month; });
+  }
+
+  function renderStats(){
+    var all = loadMatches();
+    var filtered = filterMatches(all);
+    var roster = loadRoster();
+    var st = computeStats(filtered, roster);
+
+    // 기간 UI
+    var curMonth = todayISO().slice(0, 7);
+    $('#periodSeg').querySelectorAll('button').forEach(function(b){
+      var type = b.getAttribute('data-type');
+      var on = false;
+      if(type === 'all') on = S.period.type === 'all';
+      else on = S.period.type === 'month' && S.period.month === curMonth;
+      b.classList.toggle('on', on);
+    });
+
+    var months = dayOptionsFromMatches(all);
+    if(months.indexOf(curMonth) < 0) months.unshift(curMonth);
+    if(S.period.type === 'month' && S.period.month && months.indexOf(S.period.month) < 0) months.unshift(S.period.month);
+    var sel = $('#monthSelect');
+    sel.innerHTML = '<option value="">월별 보기</option>' + months.map(function(ym){
+      return '<option value="' + ym + '"' + (S.period.type === 'month' && S.period.month === ym ? ' selected' : '') + '>' + monthLabel(ym) + '</option>';
+    }).join('');
+    sel.value = (S.period.type === 'month' && S.period.month) ? S.period.month : '';
+    var top = st.active[0];
+    $('#statSummary').innerHTML =
+      '<div class="stat"><b>' + st.valid.length + '</b><span>총 경기</span></div>' +
+      '<div class="stat"><b>' + st.active.length + '</b><span>참여 선생님</span></div>' +
+      '<div class="stat"><b class="txt">' + (top ? esc(top.name) : '–') + '</b><span>' + (top ? top.wins + '승 · ' + Math.round(top.rate * 100) + '%' : '기록 없음') + '</span></div>';
+
+    // 서브탭
+    document.querySelectorAll('[data-act="stat-view"]').forEach(function(b){
+      b.classList.toggle('on', b.getAttribute('data-view') === S.statView);
+    });
+    $('#rankView').hidden = S.statView !== 'rank';
+    $('#chemView').hidden = S.statView !== 'chem';
+
+    if(S.statView === 'rank'){
+      if(!st.active.length){
+        $('#rankView').innerHTML = '<div class="card"><div class="empty"><div class="bubble">아직 쌓인 전적이 없어요</div><div class="sub">경기를 저장하면 순위와 승률이 여기에 쌓입니다.</div></div><div class="mini-actions" style="margin-top:10px;justify-content:flex-end"><button data-act="goto-add">＋ 선생님 추가 · 명단 관리</button></div></div>';
+      } else {
+        $('#rankView').innerHTML = '<div class="card">' +
+          '<div class="sec-head"><div class="card-title">순위</div><small style="font-size:10px;color:var(--muted);font-weight:700">경기 · 승패 · 평균 득점 · 득실차</small></div>' +
+          '<div class="lb">' + st.active.map(function(r, i){
+            return '<div class="lbrow" data-act="open-player" data-id="' + r.id + '">' +
+              '<div class="rk ' + (i === 0 ? 'top' : '') + '">' + (i + 1) + '</div>' +
+              '<div class="lbm">' +
+                '<div class="lbname">' + esc(r.name) + '</div>' +
+                '<div class="lbsub">경기 ' + r.played + ' · ' + r.wins + '승 ' + r.losses + '패 · 평균 ' + r.avg.toFixed(1) + ' · 득실 ' + (r.diff > 0 ? '+' : '') + r.diff + '</div>' +
+              '</div>' +
+              '<div class="rate"><b>' + Math.round(r.rate * 100) + '%</b><span>승률</span></div>' +
+            '</div>';
+          }).join('') + '</div><div class="mini-actions" style="margin-top:10px;justify-content:flex-end"><button data-act="goto-add">＋ 선생님 추가 · 명단 관리</button></div></div>';
+      }
+    } else {
+      renderChem(st, filtered, roster);
+    }
+
+    // 날짜별 기록
+    var byDate = {};
+    all.forEach(function(m){ (byDate[m.date] = byDate[m.date] || []).push(m); });
+    var dates = Object.keys(byDate).sort().reverse();
+    $('#histCount').textContent = dates.length ? dates.length + '일' : '';
+    if(!dates.length){
+      $('#histList').innerHTML = '<div class="hintline" style="margin:2px 0 0">아직 기록이 없어요.</div>';
+    } else {
+      $('#histList').innerHTML = dates.map(function(d){
+        var list = byDate[d];
+        var ids = {};
+        list.forEach(function(m){ (m.a || []).concat(m.b || []).forEach(function(id){ ids[id] = true; }); });
+        return '<button class="hrow" data-act="goto-date" data-date="' + d + '">' +
+          '<span class="hdate">' + fmtDate(d) + '<em>' + DOW[parseISO(d).getDay()] + '</em></span>' +
+          '<span class="hmeta">' + list.length + '경기 · ' + Object.keys(ids).length + '명</span>' +
+          '<span class="arr">›</span>' +
+        '</button>';
+      }).join('');
+    }
+  }
+
+  function renderChem(st, matches, roster){
+    var box = $('#chemView');
+    if(!st.active.length){
+      box.innerHTML = '<div class="card"><div class="empty"><div class="bubble">파트너 궁합도 경기를 쌓으면 보여요</div><div class="sub">복식 경기를 저장하면 함께 뛴 선생님별 승률을 계산합니다.</div></div></div>';
+      return;
+    }
+    var activeIds = st.active.map(function(r){ return r.id; });
+    if(!S.chem || activeIds.indexOf(S.chem) < 0) S.chem = activeIds[0];
+
+    var pick = '<div class="chem-pick">' + activeIds.map(function(id){
+      var p = null;
+      for(var i = 0; i < roster.length; i++){ if(roster[i].id === id){ p = roster[i]; break; } }
+      return '<button class="pill ' + (id === S.chem ? 'on' : '') + '" data-act="chem" data-id="' + id + '">' + esc(p ? p.name : '선생님') + '</button>';
+    }).join('') + '</div>';
+
+    box.innerHTML = '<div class="card">' + pick + playerDetailHTML(S.chem, st, roster, matches) + '</div>';
+  }
+
+  function playerDetailHTML(playerId, st, roster, matches){
+    var me = null;
+    for(var i = 0; i < st.rows.length; i++){ if(st.rows[i].id === playerId){ me = st.rows[i]; break; } }
+    if(!me) return '<div class="hintline">기록이 없습니다.</div>';
+
+    var partners = partnerRowsOf(playerId, st, roster);
+    var recent = matchesOfPlayer(playerId, matches).slice(0, 6);
+    var map = playerMap();
+
+    var partnerHTML = '';
+    if(!partners.length){
+      partnerHTML = '<div class="hintline">같이 뛴 파트너 기록이 아직 없어요. (복식 경기부터 쌓입니다)</div>';
+    } else {
+      partnerHTML = partners.map(function(p){
+        var rate = p.games ? Math.round(p.wins / p.games * 100) : 0;
+        return '<div class="prow">' +
+          '<div>' +
+            '<div class="prow-name">' + esc(p.name) + '</div>' +
+            '<div class="prow-sub">' + p.games + '경기 · ' + p.wins + '승 ' + p.losses + '패</div>' +
+            '<div class="bar"><i style="width:' + rate + '%"></i></div>' +
+          '</div>' +
+          '<div class="prow-rate">' + rate + '%</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    var recentHTML = '';
+    if(recent.length){
+      recentHTML = recent.map(function(m){
+        var inA = (m.a || []).indexOf(playerId) >= 0;
+        var mine = inA ? Number(m.sa) : Number(m.sb);
+        var theirs = inA ? Number(m.sb) : Number(m.sa);
+        var won = mine > theirs;
+        var myTeam = inA ? m.a : m.b;
+        var other = inA ? m.b : m.a;
+        var label = (m.mode === 'doubles' || m.mode === 'triples')
+          ? namesOf(myTeam.filter(function(id){ return id !== playerId; }), map) + ' 팀'
+          : '단식';
+        return '<div class="rrow">' +
+          '<span class="rdate">' + fmtShort(m.date) + '</span>' +
+          '<span class="rtxt">' + label + ' · ' + (inA ? 'A' : 'B') + ' vs ' + namesOf(other, map) + '</span>' +
+          '<span class="rres ' + (won ? 'w' : 'l') + '">' + mine + ':' + theirs + ' ' + (won ? '승' : '패') + '</span>' +
+        '</div>';
+      }).join('');
+    } else {
+      recentHTML = '<div class="hintline">최근 경기가 없어요.</div>';
+    }
+
+    return '<div class="pcard">' +
+      '<div class="pcard-top">' +
+        '<div class="pcard-name">' + esc(me.name) + '</div>' +
+        '<div class="pcard-rec"><b>' + me.played + '경기 ' + me.wins + '승 ' + me.losses + '패</b><br>승률 ' + Math.round(me.rate * 100) + '% · 평균 ' + me.avg.toFixed(1) + ' · 득실 ' + (me.diff > 0 ? '+' : '') + me.diff + '</div>' +
+      '</div>' +
+      '<div class="sec-head" style="margin:2px 0 4px"><div class="card-title" style="font-size:13px">파트너 궁합</div></div>' +
+      partnerHTML +
+    '</div>' +
+    '<div class="pcard">' +
+      '<div class="sec-head" style="margin:0 0 2px"><div class="card-title" style="font-size:13px">최근 경기</div></div>' +
+      recentHTML +
+    '</div>';
+  }
+
+  /* =====================================================
+     렌더 — 선생님
+     ===================================================== */
+  function renderRoster(){
+    var roster = loadRoster();
+    var st = computeStats(loadMatches(), roster);
+    var map = {};
+    st.rows.forEach(function(r){ map[r.id] = r; });
+
+    $('#rosterCount').textContent = roster.length ? roster.length + '명' : '';
+    if(!roster.length){
+      $('#rosterList').innerHTML = '<div class="hintline" style="margin:0">명단이 비어 있어요. 위에서 선생님을 추가해 주세요.</div>';
+      return;
+    }
+    $('#rosterList').innerHTML = roster.map(function(p){
+      var r = map[p.id];
+      var sub = r && r.played ? r.played + '경기 · ' + r.wins + '승 ' + r.losses + '패 · 승률 ' + Math.round(r.rate * 100) + '%' : '아직 기록 없음';
+      var initial = String(p.name).slice(0, 1);
+      return '<li class="ritem">' +
+        '<div class="avatar">' + esc(initial) + '</div>' +
+        '<button style="border:0;background:transparent;text-align:left;padding:0;min-width:0" data-act="open-player" data-id="' + p.id + '">' +
+          '<div class="rname">' + esc(p.name) + '</div>' +
+          '<div class="rsub">' + sub + '</div>' +
+        '</button>' +
+        '<div class="ritems">' +
+          '<button data-act="rename-player" data-id="' + p.id + '" aria-label="이름 변경">✏️</button>' +
+          '<button class="del" data-act="delete-player" data-id="' + p.id + '" aria-label="삭제">✕</button>' +
+        '</div>' +
+      '</li>';
+    }).join('');
+  }
+
+  /* =====================================================
+     렌더 — 자동 매치표 시트
+     ===================================================== */
+  function renderPlanSheet(){
+    var roster = loadRoster();
+    var d = S.planDraft;
+    if(!d){
+      S.planDraft = d = { players: roster.map(function(p){ return p.id; }), mode: S.mode, perGame: null };
+    }
+    // 명단이 바뀐 경우 정리
+    var validIds = roster.map(function(p){ return p.id; });
+    d.players = d.players.filter(function(id){ return validIds.indexOf(id) >= 0; });
+
+    var n = d.players.length;
+    var opts = perGameOptions(d.mode, n);
+    if(!d.perGame || opts.indexOf(d.perGame) < 0){
+      d.perGame = defaultPerGame(d.mode, n);
+    }
+
+    $('#planSub').textContent = fmtDate(S.date) + ' (' + DOW[parseISO(S.date).getDay()] + ')';
+
+    var per = PER[d.mode];
+    var g = d.perGame;
+    var totalMatches = opts.length ? Math.round(g * n / per) : 0;
+
+    var html = '';
+
+    html += '<div class="field">' +
+      '<label>참석 선생님 <span>' + n + '명 선택</span></label>' +
+      '<div class="chips">' + roster.map(function(p){
+        var on = d.players.indexOf(p.id) >= 0;
+        return '<button class="chip ' + (on ? 'sel' : '') + '" data-act="plan-toggle" data-id="' + p.id + '">' + esc(p.name) + '</button>';
+      }).join('') + '</div>' +
+      '<div class="mini-actions"><button data-act="plan-all">전원 선택</button><button data-act="plan-none">전체 해제</button><button data-act="goto-add">＋ 선생님 추가</button></div>' +
+    '</div>';
+
+    html += '<div class="field">' +
+      '<label>경기 방식</label>' +
+      '<div class="seg">' +
+        '<button data-act="plan-mode" data-mode="doubles" class="' + (d.mode === 'doubles' ? 'on' : '') + '">복식 (2:2)</button>' +
+        '<button data-act="plan-mode" data-mode="singles" class="' + (d.mode === 'singles' ? 'on' : '') + '">단식 (1:1)</button>' +
+        '<button data-act="plan-mode" data-mode="triples" class="' + (d.mode === 'triples' ? 'on' : '') + '">3:3</button>' +
+      '</div>' +
+    '</div>';
+
+    html += '<div class="field">' +
+      '<label>1인당 경기 수 <span>' + (opts.length ? '총 ' + totalMatches + '경기' : '') + '</span></label>' +
+      '<div class="chips">' + (opts.length ? opts.map(function(g2){
+        return '<button class="pill ' + (g2 === g ? 'on' : '') + '" data-act="plan-pergame" data-g="' + g2 + '">' + g2 + '경기</button>';
+      }).join('') : '<span class="hintline">선택한 인원으로는 대진표를 만들 수 없어요.</span>') + '</div>' +
+      (opts.length ? '<div class="hintline">참석 선생님 <b>' + n + '명</b>이 모두 같은 경기 수로 뛰고, 파트너와 상대가 최대한 겹치지 않게 짭니다.</div>' : '') +
+    '</div>';
+
+    var enough = n >= per && totalMatches >= 2;
+    html += '<button class="btn primary" data-act="plan-generate" ' + (enough ? '' : 'disabled') + ' ' +
+      (enough ? '' : 'style="background:var(--lemon-2);color:#BBA97F;box-shadow:none"') + '>대진표 만들기</button>';
+
+    var plan = loadPlan(S.date);
+    if(plan && plan.matches && plan.matches.length){
+      var done = 0;
+      plan.matches.forEach(function(m){
+        if(isValidScore(m.sa, m.sb)) done++;
+      });
+      html += '<div class="field" style="margin-top:18px">' +
+        '<label>' + modeLabel(plan.mode) + ' ' + plan.matches.length + '경기 <span>' + done + '경기 입력됨</span></label>' +
+        '<div class="roundlist">' + planMatchesHTML(plan, 'sheet') + '</div>' +
+        '<div class="mini-actions" style="margin-top:10px">' +
+          '<button data-act="plan-save-all">입력한 점수 모두 저장</button>' +
+          '<button data-act="clear-plan">대진표 지우기</button>' +
+        '</div>' +
+      '</div>';
+    }
+
+    $('#planBody').innerHTML = html;
+  }
+
+  /* =====================================================
+     렌더 — 전체
+     ===================================================== */
+  function render(){
+    renderHero();
+    renderDateBar();
+    renderEntry();
+    renderPlanCard();
+    renderDayMatches();
+    if(S.tab === 'stats') renderStats();
+    if(S.tab === 'roster') renderRoster();
+    renderTabBar();
+    saveUI();
+  }
+
+  /* =====================================================
+     동작
+     ===================================================== */
+  function setTab(tab){
+    S.tab = tab;
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function setDate(date){
+    S.date = date;
+    S.entry.editId = null;
+    S.focus = null;
+    render();
+  }
+
+  function setMode(mode){
+    S.mode = mode;
+    var per = teamSize(mode);
+    while(S.entry.a.length < 3) S.entry.a.push(null);
+    while(S.entry.b.length < 3) S.entry.b.push(null);
+    for(var i = per; i < 3; i++){
+      S.entry.a[i] = null;
+      S.entry.b[i] = null;
+    }
+    render();
+  }
+
+  function pickPlayer(id){
+    var per = teamSize(S.mode);
+    var inA = S.entry.a.indexOf(id);
+    var inB = S.entry.b.indexOf(id);
+    if(inA >= 0 && inA < per){ S.entry.a[inA] = null; S.focus = null; render(); return; }
+    if(inB >= 0 && inB < per){ S.entry.b[inB] = null; S.focus = null; render(); return; }
+
+    var slot = assignSlotKey();
+    if(!slot){ toast('팀이 이미 가득 찼어요. 한 명을 빼고 넣어 주세요.'); return; }
+    var team = slot.slice(0, 1), idx = Number(slot.slice(1));
+    if(team === 'a') S.entry.a[idx] = id; else S.entry.b[idx] = id;
+    S.focus = null;
+    render();
+  }
+
+  function bumpScore(team, delta){
+    var cur = parseInt(team === 'a' ? S.entry.sa : S.entry.sb, 10);
+    if(!isFinite(cur)) cur = 0;
+    var next = cur + delta;
+    if(next < 0) next = 0;
+    if(next > 99) next = 99;
+    if(team === 'a') S.entry.sa = String(next); else S.entry.sb = String(next);
+    var input = document.querySelector('.sc-val[data-team="' + team + '"]');
+    if(input) input.value = String(next);
+    syncSaveButton();
+  }
+
+  function saveEntry(){
+    if(!canSaveEntry()){
+      if(!S.entry.editId) toast('팀 ' + (teamSize(S.mode) * 2) + '명과 점수를 먼저 채워 주세요.');
+      return;
+    }
+    var per = teamSize(S.mode);
+    var existing = null;
+    if(S.entry.editId){
+      var list = loadMatches();
+      for(var i = 0; i < list.length; i++){ if(list[i].id === S.entry.editId){ existing = list[i]; break; } }
+    }
+    var match = {
+      id: existing ? existing.id : newId(),
+      date: S.date,
+      mode: S.mode,
+      a: S.entry.a.slice(0, per),
+      b: S.entry.b.slice(0, per),
+      sa: Number(S.entry.sa),
+      sb: Number(S.entry.sb),
+      ts: existing ? existing.ts : Date.now()
+    };
+    if(existing && existing.src) match.src = existing.src;
+    saveMatchRecord(match);
+
+    S.entry = { a: [null, null, null], b: [null, null, null], sa: '', sb: '', editId: null };
+    S.focus = null;
+    render();
+    toast(existing ? '경기를 수정했어요.' : '경기를 저장했어요. 다음 경기도 화이팅!');
+  }
+
+  function editMatch(id){
+    var m = null;
+    var list = loadMatches();
+    for(var i = 0; i < list.length; i++){ if(list[i].id === id){ m = list[i]; break; } }
+    if(!m) return;
+    S.mode = m.mode;
+    S.entry = {
+      a: [m.a[0] || null, m.a[1] || null, m.a[2] || null],
+      b: [m.b[0] || null, m.b[1] || null, m.b[2] || null],
+      sa: String(m.sa),
+      sb: String(m.sb),
+      editId: m.id
+    };
+    S.focus = null;
+    render();
+    var card = $('#entryCard');
+    if(card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function cancelEdit(){
+    S.entry.editId = null;
+    S.entry.sa = '';
+    S.entry.sb = '';
+    render();
+  }
+
+  function deleteMatch(id){
+    openDialog({
+      title: '이 경기를 지울까요?',
+      msg: '지운 기록은 되돌릴 수 없어요. 누적 전적에서도 빠집니다.',
+      ok: '삭제',
+      onOk: function(){
+        removeMatchRecord(id);
+        if(S.entry.editId === id) S.entry.editId = null;
+        render();
+        toast('경기를 지웠어요.');
+      }
+    });
+  }
+
+  /* ---- 자동 매치표 ---- */
+  function openPlan(){
+    var roster = loadRoster();
+    var plan = loadPlan(S.date);
+    if(plan && plan.playerIds && plan.playerIds.length){
+      var ids = plan.playerIds.filter(function(id){
+        return roster.some(function(p){ return p.id === id; });
+      });
+      S.planDraft = { players: ids, mode: plan.mode || S.mode, perGame: plan.perGame || null };
+    } else {
+      S.planDraft = { players: roster.map(function(p){ return p.id; }), mode: S.mode, perGame: null };
+    }
+    renderPlanSheet();
+    $('#planOverlay').hidden = false;
+  }
+  function closePlan(){ $('#planOverlay').hidden = true; }
+
+  function generatePlan(){
+    var d = S.planDraft;
+    if(!d) return;
+    var roster = loadRoster();
+    var map = {};
+    roster.forEach(function(p){ map[p.id] = p; });
+    var ids = d.players.filter(function(id){ return !!map[id]; });
+    var n = ids.length;
+    var per = PER[d.mode];
+    if(n < per){ toast('참석 선생님이 부족해요.'); return; }
+
+    var g = d.perGame || defaultPerGame(d.mode, n);
+    var total = g * n / per;
+    if(Math.floor(total) !== total || total < 2){ toast('이 인원으로는 대진표를 만들 수 없어요.'); return; }
+
+    var sched = generateSchedule(d.mode, n, total, Math.floor(Math.random() * 997));
+
+    var plan = {
+      date: S.date,
+      mode: d.mode,
+      playerIds: ids.slice(),
+      perGame: g,
+      src: 'pl' + Date.now().toString(36) + Math.floor(Math.random() * 1000).toString(36),
+      ts: Date.now(),
+      matches: sched.map(function(s){
+        return {
+          a: s.t1.map(function(i){ return ids[i]; }),
+          b: s.t2.map(function(i){ return ids[i]; }),
+          sa: '',
+          sb: ''
+        };
+      })
+    };
+    savePlan(plan);
+    renderPlanSheet();
+    renderPlanCard();
+    toast(total + '경기 대진표를 만들었어요. 점수를 바로 넣어 보세요.');
+    var body = $('#planBody');
+    if(body) body.scrollTop = body.scrollHeight;
+  }
+
+  function planSetScore(i, team, value){
+    var plan = loadPlan(S.date);
+    if(!plan || !plan.matches[i]) return;
+    var clean = String(value).replace(/[^0-9]/g, '').slice(0, 2);
+    if(team === 'a') plan.matches[i].sa = clean; else plan.matches[i].sb = clean;
+    savePlan(plan);
+    var el = document.querySelector('[data-plan-score="' + team + '"][data-i="' + i + '"][data-scope="sheet"]');
+    if(el && el.value !== clean) el.value = clean;
+  }
+
+  function savePlanMatch(i, quiet){
+    var plan = loadPlan(S.date);
+    if(!plan || !plan.matches[i]) return false;
+    var item = plan.matches[i];
+    if(!isValidScore(item.sa, item.sb)){
+      if(!quiet) toast('두 팀 점수를 넣어 주세요. (동점은 안 됩니다)');
+      return false;
+    }
+    var src = plan.src + ':' + i;
+    var existing = null;
+    var list = loadMatches();
+    for(var k = 0; k < list.length; k++){ if(list[k].src === src){ existing = list[k]; break; } }
+
+    var match = {
+      id: existing ? existing.id : newId(),
+      date: plan.date,
+      mode: plan.mode,
+      a: item.a.slice(),
+      b: item.b.slice(),
+      sa: Number(item.sa),
+      sb: Number(item.sb),
+      ts: existing ? existing.ts : Date.now(),
+      src: src
+    };
+    saveMatchRecord(match);
+    if(!quiet){
+      toast(existing ? '결과를 수정했어요.' : '결과를 저장했어요.');
+      render();
+      renderPlanSheet();
+    }
+    return true;
+  }
+
+  function saveAllPlan(){
+    var plan = loadPlan(S.date);
+    if(!plan) return;
+    var saved = 0;
+    plan.matches.forEach(function(m, i){
+      if(isValidScore(m.sa, m.sb)){
+        if(savePlanMatch(i, true)) saved++;
+      }
+    });
+    render();
+    renderPlanSheet();
+    toast(saved ? saved + '경기를 저장했어요.' : '입력된 점수가 없어요.');
+  }
+
+  function clearPlanDialog(){
+    openDialog({
+      title: '대진표를 지울까요?',
+      msg: '이미 저장한 경기 결과는 남고, 대진표만 사라져요.',
+      ok: '지우기',
+      onOk: function(){
+        clearPlan(S.date);
+        render();
+        renderPlanSheet();
+        toast('대진표를 지웠어요.');
+      }
+    });
+  }
+
+  /* ---- 통계 / 선생님 ---- */
+  function openPlayer(id){
+    S.playerSheet = id;
+    var st = computeStats(filterMatches(loadMatches()), loadRoster());
+    var roster = loadRoster();
+    var me = null;
+    for(var i = 0; i < roster.length; i++){ if(roster[i].id === id){ me = roster[i]; break; } }
+    $('#playerName').textContent = me ? me.name : '선생님';
+    $('#playerBody').innerHTML = playerDetailHTML(id, st, roster, filterMatches(loadMatches()));
+    $('#playerOverlay').hidden = false;
+  }
+  function closePlayer(){ $('#playerOverlay').hidden = true; }
+
+  function addPlayer(){
+    var input = $('#newName');
+    var name = (input.value || '').trim();
+    if(!name){ input.focus(); toast('성함을 입력해 주세요.'); return; }
+    var roster = loadRoster();
+    for(var i = 0; i < roster.length; i++){
+      if(roster[i].name === name){ toast('이미 명단에 있는 이름이에요.'); return; }
+    }
+    var maxOrder = 0;
+    roster.forEach(function(p){ if((p.order || 0) > maxOrder) maxOrder = p.order || 0; });
+    savePlayer({ id: 'u' + Date.now().toString(36), name: name, order: maxOrder + 1, ts: Date.now() });
+    input.value = '';
+    render();
+    if(!$('#planOverlay').hidden) renderPlanSheet();
+    toast(name + ' 선생님을 추가했어요.');
+  }
+
+  function renamePlayer(id){
+    var roster = loadRoster();
+    var me = null;
+    for(var i = 0; i < roster.length; i++){ if(roster[i].id === id){ me = roster[i]; break; } }
+    if(!me) return;
+    openDialog({
+      title: '이름 바꾸기',
+      msg: '명단과 지난 기록에 함께 반영됩니다.',
+      input: me.name,
+      ok: '저장',
+      onOk: function(value){
+        var v = String(value || '').trim();
+        if(!v) return;
+        me.name = v;
+        savePlayer(me);
+        render();
+        if(!$('#planOverlay').hidden) renderPlanSheet();
+      }
+    });
+  }
+
+  function deletePlayer(id){
+    var roster = loadRoster();
+    var me = null;
+    for(var i = 0; i < roster.length; i++){ if(roster[i].id === id){ me = roster[i]; break; } }
+    if(!me) return;
+    var used = loadMatches().filter(function(m){
+      return (m.a || []).indexOf(id) >= 0 || (m.b || []).indexOf(id) >= 0;
+    }).length;
+    if(used){
+      openDialog({
+        title: '삭제할 수 없어요',
+        msg: me.name + ' 선생님은 ' + used + '경기 기록이 있어요. 기록이 남아 있는 동안에는 명단에서 지울 수 없습니다.',
+        ok: '확인',
+        info: true
+      });
+      return;
+    }
+    openDialog({
+      title: me.name + ' 선생님을 지울까요?',
+      msg: '명단에서만 사라지고 저장된 경기 기록은 없습니다.',
+      ok: '삭제',
+      onOk: function(){
+        removePlayerRecord(id);
+        render();
+        if(!$('#planOverlay').hidden) renderPlanSheet();
+        toast('명단에서 지웠어요.');
+      }
+    });
+  }
+
+  /* =====================================================
+     이벤트
+     ===================================================== */
+  document.addEventListener('click', function(ev){
+    var el = ev.target.closest ? ev.target.closest('[data-act]') : null;
+    if(!el) return;
+    var act = el.getAttribute('data-act');
+
+    switch(act){
+      case 'tab': setTab(el.getAttribute('data-tab')); break;
+      case 'date-prev': setDate(shiftDate(S.date, -1)); break;
+      case 'date-next': setDate(shiftDate(S.date, 1)); break;
+      case 'date-today': setDate(todayISO()); break;
+      case 'open-date': {
+        var input = $('#dateInput');
+        if(input){
+          try { if(input.showPicker){ input.showPicker(); } else { input.focus(); input.click(); } }
+          catch(err){ input.focus(); }
+        }
+        break;
+      }
+      case 'set-date': setDate(el.getAttribute('data-date')); break;
+      case 'mode': setMode(el.getAttribute('data-mode')); break;
+      case 'pick': pickPlayer(el.getAttribute('data-id')); break;
+      case 'slot': {
+        var team = el.getAttribute('data-team');
+        var idx = Number(el.getAttribute('data-i'));
+        var arr = team === 'a' ? S.entry.a : S.entry.b;
+        if(arr[idx]){ arr[idx] = null; S.focus = null; render(); }
+        else { S.focus = team + idx; render(); }
+        break;
+      }
+      case 'score-minus': bumpScore(el.getAttribute('data-team'), -1); break;
+      case 'score-plus': bumpScore(el.getAttribute('data-team'), 1); break;
+      case 'save-match': saveEntry(); break;
+      case 'cancel-edit': cancelEdit(); break;
+      case 'edit-match': editMatch(el.getAttribute('data-id')); break;
+      case 'del-match': deleteMatch(el.getAttribute('data-id')); break;
+      case 'open-plan': openPlan(); break;
+      case 'close-plan': closePlan(); break;
+      case 'plan-toggle': {
+        var pid = el.getAttribute('data-id');
+        var list = S.planDraft.players;
+        var at = list.indexOf(pid);
+        if(at >= 0) list.splice(at, 1); else list.push(pid);
+        renderPlanSheet();
+        break;
+      }
+      case 'plan-all': S.planDraft.players = loadRoster().map(function(p){ return p.id; }); renderPlanSheet(); break;
+      case 'plan-none': S.planDraft.players = []; renderPlanSheet(); break;
+      case 'plan-mode': S.planDraft.mode = el.getAttribute('data-mode'); S.planDraft.perGame = null; renderPlanSheet(); break;
+      case 'plan-pergame': S.planDraft.perGame = Number(el.getAttribute('data-g')); renderPlanSheet(); break;
+      case 'plan-generate': generatePlan(); break;
+      case 'plan-save': savePlanMatch(Number(el.getAttribute('data-i')), false); break;
+      case 'plan-save-all': saveAllPlan(); break;
+      case 'clear-plan': clearPlanDialog(); break;
+      case 'period':
+        if(el.getAttribute('data-type') === 'all'){ S.period = { type: 'all', month: null }; }
+        else { S.period = { type: 'month', month: todayISO().slice(0, 7) }; }
+        renderStats();
+        break;
+      case 'stat-view': S.statView = el.getAttribute('data-view'); renderStats(); break;
+      case 'chem': S.chem = el.getAttribute('data-id'); renderStats(); break;
+      case 'open-player': openPlayer(el.getAttribute('data-id')); break;
+      case 'close-player': closePlayer(); break;
+      case 'goto-date':
+        S.date = el.getAttribute('data-date');
+        S.entry.editId = null;
+        setTab('record');
+        break;
+      case 'add-player': addPlayer(); break;
+      case 'goto-add':
+        closePlan();
+        setTab('roster');
+        setTimeout(function(){ var inp = $('#newName'); if(inp) inp.focus(); }, 260);
+        break;
+      case 'rename-player': renamePlayer(el.getAttribute('data-id')); break;
+      case 'delete-player': deletePlayer(el.getAttribute('data-id')); break;
+      case 'dlg-cancel': closeDialog(); break;
+      case 'dlg-ok': {
+        var state = dlgState;
+        if(!state) break;
+        var value = $('#dlgInput').hidden ? null : $('#dlgInput').value;
+        closeDialog();
+        if(state.onOk) state.onOk(value);
+        break;
+      }
+    }
+  });
+
+  document.addEventListener('input', function(ev){
+    var t = ev.target;
+    if(!t || !t.getAttribute) return;
+
+    if(t.classList && t.classList.contains('sc-val')){
+      var team = t.getAttribute('data-team');
+      var clean = String(t.value).replace(/[^0-9]/g, '').slice(0, 2);
+      if(t.value !== clean) t.value = clean;
+      if(team === 'a') S.entry.sa = clean; else S.entry.sb = clean;
+      syncSaveButton();
+      return;
+    }
+
+    if(t.getAttribute('data-plan-score')){
+      var side = t.getAttribute('data-plan-score');
+      var idx = Number(t.getAttribute('data-i'));
+      planSetScore(idx, side, t.value);
+    }
+  });
+
+  document.addEventListener('change', function(ev){
+    var t = ev.target;
+    if(!t || !t.getAttribute) return;
+    if(t.id === 'dateInput' && t.value){
+      setDate(t.value);
+    }
+    if(t.id === 'monthSelect'){
+      S.period = t.value ? { type: 'month', month: t.value } : { type: 'all', month: null };
+      renderStats();
+    }
+  });
+
+  document.addEventListener('keydown', function(ev){
+    if(ev.key === 'Enter'){
+      var t = ev.target;
+      if(t && t.id === 'newName'){ ev.preventDefault(); addPlayer(); }
+      if(t && t.id === 'dlgInput'){ ev.preventDefault(); $('#dlgOk').click(); }
+    }
+    if(ev.key === 'Escape'){
+      if(!$('#dlgOverlay').hidden){ closeDialog(); return; }
+      if(!$('#playerOverlay').hidden){ closePlayer(); return; }
+      if(!$('#planOverlay').hidden){ closePlan(); }
+    }
+  });
+
+  document.querySelectorAll('.overlay').forEach(function(ov){
+    ov.addEventListener('click', function(ev){
+      if(ev.target !== ov) return;
+      if(ov.id === 'planOverlay') closePlan();
+      if(ov.id === 'playerOverlay') closePlayer();
+      if(ov.id === 'dlgOverlay') closeDialog();
+    });
+  });
+
+  function applyWide(){
+    var wide = window.innerWidth >= 760;
+    if(wide) document.documentElement.setAttribute('data-wide', '');
+    else document.documentElement.removeAttribute('data-wide');
+  }
+  window.addEventListener('resize', applyWide);
+  window.addEventListener('orientationchange', applyWide);
+
+  /* =====================================================
+     공유 동기화 — 다른 선생님이 넣은 기록을 10초마다 읽어 온다
+     ===================================================== */
+  function snapshot(){
+    return JSON.stringify([DB.players, DB.matches, DB.plans]);
+  }
+
+  function uiBusy(){
+    if(document.hidden) return true;
+    var a = document.activeElement;
+    if(a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA' || a.tagName === 'SELECT')) return true;
+    var ids = ['dlgOverlay', 'planOverlay', 'playerOverlay'];
+    for(var i = 0; i < ids.length; i++){
+      var el = document.getElementById(ids[i]);
+      if(el && !el.hidden) return true;
+    }
+    return false;
+  }
+
+  function refreshData(force){
+    if(!DATA_READY) return Promise.resolve();
+    if(PENDING_WRITES > 0 && !force) return Promise.resolve();
+    if(!force && uiBusy()) return Promise.resolve();
+    return apiFetch('/api/bootstrap').then(function(data){
+      var before = snapshot();
+      applyBootstrap(data);
+      if(snapshot() !== before){
+        render();
+        if(!$('#planOverlay').hidden) renderPlanSheet();
+      }
+    }).catch(function(){});
+  }
+
+  var refreshTimer = null;
+  function scheduleAutoRefresh(){
+    if(refreshTimer) clearInterval(refreshTimer);
+    refreshTimer = setInterval(function(){ refreshData(false); }, 10000);
+    document.addEventListener('visibilitychange', function(){
+      if(!document.hidden) refreshData(false);
+    });
+    window.addEventListener('online', function(){ refreshData(true); });
+  }
+
+  /* =====================================================
+     시작 — 서버(무료 플랜)가 잠들어 있으면 깨우면서 기다린다
+     ===================================================== */
+  var bootTimer = null, bootAttempt = 0, bootStart = 0, bootFinished = false;
+
+  function bootTick(){
+    var sec = Math.floor((Date.now() - bootStart) / 1000);
+    var el = $('#bootElapsed');
+    if(el) el.textContent = sec >= 3 ? sec + '초 경과' : '';
+    var bar = $('#bootBar');
+    if(bar) bar.style.width = Math.min(92, 4 + (sec / 50) * 88).toFixed(1) + '%';
+  }
+  function bootSay(msg){
+    var el = $('#bootMsg');
+    if(el && msg) el.textContent = msg;
+  }
+
+  function bootFetch(){
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var init = { method: 'GET', cache: 'no-store' };
+    var timer = null;
+    if(ctrl){
+      init.signal = ctrl.signal;
+      timer = setTimeout(function(){ try { ctrl.abort(); } catch(e){} }, 75000);
+    }
+    return fetch(apiURL('/api/bootstrap'), init).then(function(res){
+      if(timer) clearTimeout(timer);
+      if(!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    }, function(err){
+      if(timer) clearTimeout(timer);
+      throw err;
+    });
+  }
+
+  function finishBoot(){
+    bootFinished = true;
+    if(bootTimer) clearInterval(bootTimer);
+    render();
+    scheduleAutoRefresh();
+    var el = $('#boot');
+    if(el){
+      el.classList.add('done');
+      setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); }, 420);
+    }
+  }
+
+  function bootFail(){
+    if(bootTimer) clearInterval(bootTimer);
+    bootSay('서버에 연결하지 못했어요.');
+    var btn = $('#bootRetry');
+    if(btn) btn.hidden = false;
+    var el = $('#bootElapsed');
+    if(el) el.textContent = '잠시 뒤 다시 시도해 주세요.';
+  }
+
+  function bootTry(){
+    if(bootFinished) return;
+    bootAttempt++;
+    var btn = $('#bootRetry');
+    if(btn) btn.hidden = bootAttempt < 2;
+    bootSay(bootAttempt === 1 ? '화면을 준비하는 중입니다…' : '서버를 깨우는 중입니다… (' + bootAttempt + '번째 시도)');
+    bootFetch().then(function(data){
+      if(bootFinished) return;
+      applyBootstrap(data);
+      DATA_READY = true;
+      finishBoot();
+    }).catch(function(){
+      if(bootFinished) return;
+      if(bootAttempt >= 6){ bootFail(); return; }
+      bootSay('서버 응답을 기다리고 있어요… (' + bootAttempt + '번째 시도)');
+      setTimeout(bootTry, 3000);
+    });
+  }
+
+  function boot(){
+    bootStart = Date.now();
+    if(bootTimer) clearInterval(bootTimer);
+    bootTimer = setInterval(bootTick, 400);
+    bootTick();
+    var btn = $('#bootRetry');
+    if(btn){
+      btn.addEventListener('click', function(){
+        if(bootFinished) return;
+        bootAttempt = 0;
+        btn.hidden = true;
+        bootStart = Date.now();
+        if(!bootTimer) bootTimer = setInterval(bootTick, 400);
+        bootTry();
+      });
+    }
+    bootTry();
+  }
+
+  restoreUI();
+  applyWide();
+  boot();
+})();
+</script>
+</body>
+</html>
