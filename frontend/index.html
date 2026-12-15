@@ -775,6 +775,12 @@
     .field > label span{font-size:12px}
     .mini-actions{gap:8px;margin-top:9px}
     .mini-actions button{padding:6px 11px;font-size:12px;border-radius:10px}
+    .pill{
+      border:1.5px solid var(--line);background:var(--card);border-radius:999px;
+      padding:8px 15px;font-size:14.5px;font-weight:800;color:var(--ink-2);letter-spacing:-.2px;
+    }
+    .pill.on{background:var(--lemon);border-color:#F0D98A;color:#6B4E0E}
+    @media (prefers-color-scheme: dark){ .pill.on{background:#4A3D1C;border-color:#6B5726;color:#FDE68A} }
     .hintline{font-size:12.5px}
     .dlg{max-width:460px;padding:22px 20px 18px;border-radius:22px}
     .dlg h3{font-size:19px}
@@ -888,6 +894,7 @@
     .field > label{font-size:13.5px}
     .field > label span{font-size:13px}
     .hintline{font-size:13px}
+    .pill{padding:9px 17px;font-size:15.5px}
     .dlg{max-width:480px}
     .dlg h3{font-size:21px}
     .dlg p{font-size:15px}
